@@ -6,33 +6,36 @@
 <title>แผนงานวิจัย FF70</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Silkscreen:wght@700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ทำงานจริง อ่านง่าย เป็นระบบ แต่มีกลิ่นอีสาน
-   IDEA: ผ้าขิดหนึ่งผืน — แต่ละเดือนคือหนึ่งแถวลาย แต่ละรายการคือหนึ่งดอกขิด
-   PICTURE: แถบลายขิดสีครามกับใบตองตึงแห้ง และตัวเลขงบรวม
-   COLOUR+TYPE: ครามเข้ม ดินแดงศิลาแลง ทองใบไม้แห้ง บนพื้นฝ้ายขาว · Anuphan + IBM Plex Sans Thai Looped
+   IDEA: โปสเตอร์เทศกาลอีสาน รูปทรงครก แคน กระติบ ลายสามเหลี่ยม
+   PICTURE: แผงชมพูตัดมุมถือตัวเลขงบ และแถบรูปทรงเรขาคณิตอีสาน
+   COLOUR+TYPE: เขียวเข้ม ชมพูบานเย็น เขียวมะนาว ครีม แบบป๊อปอีสานร่วมสมัย · Kanit + Silkscreen + IBM Plex Sans Thai Looped
    LAYOUT: ส่วนหัวลายผ้า แท็บ 6 หน้า เนื้อหากว้างไม่เกิน 1240px */
 :root{color-scheme:light dark;
---bg:light-dark(#fbf9f4,#11162b);--card:light-dark(#ffffff,#19203d);--ink:light-dark(#18203f,#eef0f7);--mute:light-dark(#5d6378,#a9afc4);
---line:light-dark(#e6e1d6,#2b3356);--indigo:#23305e;--indigo2:light-dark(#23305e,#8fa2e6);--earth:light-dark(#a8432a,#e2876d);--leaf:#c8922e;--leafsoft:light-dark(#f6ead1,#3a3220);--tint:light-dark(#f1efe8,#1f2747);
---c-wage:#4a5fa8;--c-mat:#c8922e;--c-trav:#2f7f86;--c-event:#a8432a;--c-cont:#8a4f7d;--c-data:#6e7d3a;--c-none:#9a9a9a}
+--bg:light-dark(#fbf7e6,#0b241f);--card:light-dark(#ffffff,#12342c);--ink:light-dark(#0f3029,#f4efd9);--mute:light-dark(#566b64,#a9bdb5);
+--line:light-dark(#e8e0c2,#24483f);--indigo:#0f3029;--indigo2:light-dark(#0f3029,#cddc29);--earth:light-dark(#d0136f,#ff5aa8);--leaf:#cddc29;--leafsoft:light-dark(#f2e7b6,#2c3a1a);--tint:light-dark(#f5efd6,#173d34);
+--pink:#e0177f;--lime:#cddc29;--cream:#f2e7b6;--green:#0f3029;
+--c-wage:#0f3029;--c-mat:#b3c214;--c-trav:#e0177f;--c-event:#f28c28;--c-cont:#7a3b8f;--c-data:#2a9d8f;--c-none:#9a9a9a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:Anuphan,"IBM Plex Sans Thai Looped",sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h1,h2,h3,.num{font-family:Kanit,"IBM Plex Sans Thai Looped",sans-serif;line-height:1.2;text-wrap:balance;margin:0}
 h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:19px;margin-bottom:6px}
 p{margin:0 0 10px}.mute{color:var(--mute)}.small{font-size:14px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--indigo);color:#fff;position:relative;overflow:hidden;border-bottom:14px solid #a8432a;box-shadow:inset 0 -4px 0 #c8922e}
-.khit{position:absolute;inset:0;opacity:.95}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-top:44px;padding-bottom:34px;align-items:end}
-.hero h1{font-size:clamp(28px,4vw,46px);font-weight:700}
-.hero .sub{color:#d9def2;margin-top:12px;max-width:60ch}
-.big{background:rgba(17,22,43,.72);backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px 20px}
-.big .num{font-size:clamp(40px,6vw,60px);color:#f3c766;font-weight:700}
+header{background:#0f3029;color:#fff;position:relative;overflow:hidden}
+.band{display:block;width:100%;height:clamp(84px,11vw,150px)}
+.hk{color:var(--lime)!important}.hero h1 .px{font-family:Silkscreen,monospace;color:var(--lime);font-size:1.25em;letter-spacing:.02em}.hero h1 .lm{color:var(--lime)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding-top:44px;padding-bottom:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;line-height:1.08}
+.hero .sub{color:#d6e2c4;margin-top:16px;max-width:60ch}
+.big{background:var(--pink);color:#fff;padding:26px 30px 24px;clip-path:polygon(0 0,86% 0,100% 22%,100% 100%,14% 100%,0 78%)}
+.big .small{color:#fff;font-weight:600}
+.big .num{font-size:clamp(44px,6.4vw,72px);color:var(--lime);font-weight:800;line-height:1.05}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.facts div{font-size:13px;color:#cfd5ec}.facts b{display:block;font:600 20px Anuphan,sans-serif;color:#fff}
+.facts div{font-size:13px;color:#ffe3f1}.facts b{display:block;font:700 20px Kanit,sans-serif;color:#fff}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:14px 14px 12px;text-decoration:none;color:var(--mute);font-weight:500;border-bottom:3px solid transparent;min-height:44px}
@@ -48,9 +51,9 @@ ul.clean{margin:6px 0 0;padding-left:20px}ul.clean li{margin:3px 0}
 .up{color:var(--earth)}.dn{color:#2f7f86}
 .loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:a}
 .loop div{border-top:4px solid var(--indigo2);padding-top:10px}.loop div:nth-child(2){border-color:var(--leaf)}.loop div:nth-child(3){border-color:var(--earth)}.loop div:nth-child(4){border-color:var(--c-data)}
-.loop b{display:block;font-family:Anuphan,sans-serif}
+.loop b{display:block;font-family:Kanit,sans-serif}
 .phase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
-.phase .tag{font:700 22px Anuphan,sans-serif}.phase .m{font-size:14px;color:var(--mute)}
+.phase .tag{font:700 22px Kanit,sans-serif}.phase .m{font-size:14px;color:var(--mute)}
 .dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px;margin-top:8px}.dl dt{color:var(--mute)}.dl dd{margin:0}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-weight:600;font-size:14px;color:var(--mute);background:var(--tint)}td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -79,7 +82,7 @@ select,input[type=search]{font:inherit;font-size:16px;padding:9px 12px;border:1p
 .btn{font:inherit;font-size:15px;border:1px solid var(--indigo2);color:var(--indigo2);background:transparent;border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 16px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--mute)}
-.sum b{display:block;font:700 24px Anuphan,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.sum b{display:block;font:700 24px Kanit,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .month{margin-top:22px}.month h3{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
 .item{display:grid;grid-template-columns:28px minmax(0,1fr) 110px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .item .dot{width:12px;height:12px;border-radius:50%;margin-top:7px}
@@ -112,43 +115,25 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 .erow .acts .warn{color:var(--earth)}
 @media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}.erow{grid-template-columns:minmax(0,1fr) 96px}.erow .d{grid-column:1/-1;font-size:13px;color:var(--mute)}}
 @media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.leaf{opacity:.35}.hero{grid-template-columns:minmax(0,1fr);padding-top:30px}.g2{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);padding-top:30px}.g2{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
 .phase{grid-template-columns:minmax(0,1fr);gap:6px}.dl{grid-template-columns:minmax(0,1fr)}.dl dt{margin-top:6px}.item{grid-template-columns:18px minmax(0,1fr) 86px;gap:8px}.item .ev{grid-template-columns:minmax(0,1fr)}
 .hbar{grid-template-columns:minmax(0,1fr) 90px}.hbar .t{grid-column:1/3;order:3}.cols em{display:none}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp td,.stack tr.tot td{padding-inline-start:0}.stack tr.grp td::before,.stack tr.tot td::before{display:none}}
-@media print{nav,.filters,.btn,.khit{display:none}header{background:#fff;color:#000}main section{display:block!important;page-break-before:always}.big{background:none}}
+@media print{nav,.filters,.btn,.band{display:none}header{background:#fff;color:#000}main section{display:block!important;page-break-before:always}.big{background:none}}
 @media(prefers-reduced-motion:no-preference){.hbar .t i,.cols .c span{transition:height .3s,width .3s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
-<svg class="khit" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 400">
-<defs>
-<pattern id="kp" width="48" height="48" patternUnits="userSpaceOnUse">
-<path d="M24 4 44 24 24 44 4 24Z" fill="none" stroke="#3a4a86" stroke-width="2"/>
-<path d="M24 14 34 24 24 34 14 24Z" fill="#2c3a72"/>
-<path d="M24 20 28 24 24 28 20 24Z" fill="#c8922e" opacity=".55"/>
-</pattern>
-<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#23305e"/><stop offset=".45" stop-color="#23305e" stop-opacity=".85"/><stop offset="1" stop-color="#23305e" stop-opacity="0"/></linearGradient>
-<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b252"/><stop offset="1" stop-color="#a8432a"/></linearGradient>
-</defs>
-<rect width="1200" height="400" fill="url(#kp)"/>
-<rect width="1200" height="400" fill="url(#fade)"/>
-<g class="leaf" transform="translate(1010 210) rotate(-28)">
-<path d="M0-170C90-120 105 40 0 170-105 40-90-120 0-170Z" fill="url(#lf)" opacity=".9"/>
-<path d="M0-160V175" stroke="#5a2414" stroke-width="3" opacity=".6"/>
-<g stroke="#5a2414" stroke-width="2" opacity=".45" fill="none"><path d="M0-110 52-80M0-70 64-36M0-30 68 6M0 10 62 46M0 50 50 84M0-110-52-80M0-70-64-36M0-30-68 6M0 10-62 46M0 50-50 84"/></g>
-</g>
-</svg>
 <div class="wrap hero">
 <div>
-<div class="kicker" style="color:#f3c766">ทุน FF ปีงบประมาณ 2570 · โครงการต่อเนื่องปีที่ 2</div>
-<h1>แผนงานวิจัย ระเบียบวิธี และงบประมาณ</h1>
+<div class="kicker hk">ทุน FF ปีงบประมาณ 2570 · โครงการต่อเนื่องปีที่ 2</div>
+<h1><span class="w">แผนงาน</span> <span class="px">FF70</span><br><span class="w">วิจัย ระเบียบวิธี</span><br><span class="lm">และงบประมาณ</span></h1>
 <p class="sub">การพัฒนาห่วงโซ่คุณค่าและรูปแบบการตลาดผลิตภัณฑ์เพิ่มมูลค่าจากเศษชีวมวลป่าชุมชน · ป่าชุมชนตำบลกุดหมากไฟ อำเภอหนองวัวซอ จังหวัดอุดรธานี</p>
 </div>
 <div class="big">
-<div class="small" style="color:#cfd5ec">งบประมาณที่เสนอขอ (บาท)</div>
+<div class="small">งบประมาณที่เสนอขอ (บาท)</div>
 <div class="num" id="heroTotal">220,000</div>
 <div class="facts">
 <div><b>12 เดือน</b>ต.ค. 69 – ก.ย. 70</div>
@@ -157,6 +142,19 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div>
 </div>
 </div>
+<svg class="band" aria-hidden="true" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice">
+<rect width="1200" height="150" fill="#cddc29"/>
+<path d="M30 0H290L245 58H75Z" fill="#e0177f"/><rect x="75" y="76" width="170" height="20" fill="#0f3029"/>
+<path d="M20 150A60 60 0 0 1 140 150ZM100 150A60 60 0 0 1 220 150ZM180 150A60 60 0 0 1 300 150Z" fill="#e0177f"/>
+<path d="M140 150A60 60 0 0 1 100 150ZM220 150A60 60 0 0 1 180 150Z" fill="#cddc29"/>
+<path d="M330 150 425 8 520 150Z" fill="#e0177f"/><path d="M377 79H473L425 150Z" fill="#f2e7b6"/><path d="M401 114H449L425 150Z" fill="#e0177f"/>
+<g fill="#0f3029"><rect x="566" y="40" width="22" height="110"/><rect x="630" y="64" width="22" height="86"/><rect x="694" y="40" width="22" height="110"/><rect x="758" y="64" width="22" height="86"/></g>
+<g fill="#e0177f"><rect x="598" y="52" width="22" height="98"/><rect x="662" y="76" width="22" height="74"/><rect x="726" y="52" width="22" height="98"/></g>
+<g fill="#0f3029"><circle cx="577" cy="34" r="13"/><circle cx="641" cy="58" r="13"/><circle cx="705" cy="34" r="13"/><circle cx="769" cy="58" r="13"/></g>
+<g fill="#f2e7b6"><circle cx="609" cy="46" r="11"/><circle cx="673" cy="70" r="11"/><circle cx="737" cy="46" r="11"/></g>
+<path d="M820 0 920 96 1020 0" fill="none" stroke="#e0177f" stroke-width="26"/><path d="M856 0 920 60 984 0" fill="none" stroke="#f2e7b6" stroke-width="18"/><path d="M888 0 920 30 952 0" fill="none" stroke="#0f3029" stroke-width="14"/>
+<g stroke="#0f3029" stroke-width="16"><path d="M1060 75H1180M1120 15V135M1078 33 1162 117M1162 33 1078 117"/></g><circle cx="1120" cy="75" r="20" fill="#e0177f"/>
+</svg>
 </header>
 <nav aria-label="ส่วนของแผน"><div class="wrap" id="tabs">
 <a href="#overview">ภาพรวม</a><a href="#method">ระเบียบวิธี</a><a href="#timeline">ตารางเวลา</a><a href="#budget">งบประมาณ</a><a href="#monthly">ทำอะไร เดือนไหน</a><a href="#outputs">ผลผลิตและตัวชี้วัด</a><a href="#expense">บันทึกรายจ่าย</a>
@@ -316,7 +314,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>
 {
 const M=['ต.ค. 69','พ.ย. 69','ธ.ค. 69','ม.ค. 70','ก.พ. 70','มี.ค. 70','เม.ย. 70','พ.ค. 70','มิ.ย. 70','ก.ค. 70','ส.ค. 70','ก.ย. 70'];
-const PH={P0:['เตรียมการ','#7d8299'],P1:['ระยะ 1 ศึกษาบริบท','#23305e'],P2a:['ระยะ 2ก ถอดอัตลักษณ์','#c8922e'],P2b:['ระยะ 2ข ออกแบบร่วม','#a8432a'],P3:['ระยะ 3 ทดสอบและตลาด','#2f7f86'],P4:['ระยะ 4 ผลกระทบ','#6e7d3a'],PUB:['เผยแพร่บทความ','#8a4f7d']};
+const PH={P0:['เตรียมการ','#7d8f88'],P1:['ระยะ 1 ศึกษาบริบท','#0f3029'],P2a:['ระยะ 2ก ถอดอัตลักษณ์','#a5b30f'],P2b:['ระยะ 2ข ออกแบบร่วม','#e0177f'],P3:['ระยะ 3 ทดสอบและตลาด','#2a9d8f'],P4:['ระยะ 4 ผลกระทบ','#f28c28'],PUB:['เผยแพร่บทความ','#7a3b8f']};
 const CAT={wage:'ค่าจ้าง',mat:'ค่าวัสดุ',trav:'ค่าเดินทาง',event:'ค่าจัดกิจกรรม',cont:'ค่าจ้างเหมาและบริการ',data:'ค่าใช้จ่ายเก็บข้อมูล',none:'ไม่ใช้งบ'};
 const ACT=[null,
  ['เวทีชี้แจงโครงการและยื่นขอรับรองจริยธรรม','P0',[1,1],5],
@@ -468,7 +466,7 @@ const PHD=[
  ['P4','ระยะที่ 4','เดือน 10–12','ห่วงโซ่ใหม่ ความภาคภูมิใจ และผลกระทบ',
   ['แผนที่ห่วงโซ่คุณค่าหลังยกระดับ เทียบสัดส่วนราคาที่ตกถึงชุมชน','วัดความภาคภูมิใจซ้ำ เทียบข้อมูลฐาน','สรุปรูปแบบการตลาดด้วย Business Model Canvas และ STP/4P','ประเมิน SROI แบบคาดการณ์ (Nicholls et al., 2012)','เวทีคืนข้อมูลและจัดแสดงผลงาน'],
   'สมาชิกชุมชนกลุ่มเดิม ~30 คน · ช่างและผู้ผลิต','T1-2, T1-4 (วัดซ้ำ)','paired t-test · ต้นทุนและมูลค่าเพิ่มรายขั้น · SROI','โมเดลห่วงโซ่คุณค่าและรูปแบบการตลาดของชุมชน']];
-$('phases').innerHTML=PHD.map(p=>`<div class="phase"><div><div class="tag" style="color:${PH[p[0]][1]==='#23305e'?'var(--indigo2)':PH[p[0]][1]}">${p[1]}</div><div class="m">${p[2]}</div></div>
+$('phases').innerHTML=PHD.map(p=>`<div class="phase"><div><div class="tag" style="color:${PH[p[0]][1]==='#0f3029'?'var(--indigo2)':PH[p[0]][1]}">${p[1]}</div><div class="m">${p[2]}</div></div>
 <div><h3>${esc(p[3])}</h3><ul class="clean">${p[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <dl class="dl"><dt>ผู้ให้ข้อมูล</dt><dd>${esc(p[5])}</dd><dt>เครื่องมือ</dt><dd>${esc(p[6])}</dd><dt>วิเคราะห์</dt><dd>${esc(p[7])}</dd><dt>ได้อะไร</dt><dd><b>${esc(p[8])}</b></dd></dl></div></div>`).join('');
 const Q=[['ตัวเมืองอุดรธานีและสนามบิน','ผู้ซื้อของฝากก่อนกลับ',120],['คำชะโนด อ.บ้านดุง','เชิงศรัทธา',80],['มรดกโลกบ้านเชียง อ.หนองหาน','เชิงวัฒนธรรม ไทยและต่างชาติ',80],['ทะเลบัวแดง อ.กุมภวาปี หรือแหล่งธรรมชาติตามฤดู','เชิงธรรมชาติ',60],['ออนไลน์ (เคยมาเที่ยวภายใน 12 เดือน)','ผู้ซื้อออนไลน์',60]];
