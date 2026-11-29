@@ -563,7 +563,7 @@ addEventListener('hashchange',()=>{route();window.scrollTo({top:document.querySe
 <script>
 {
 // ใส่ URL ของเว็บแอป Apps Script (ลงท้ายด้วย /exec) หลัง Deploy
-const API_DEFAULT='';
+const API_DEFAULT='https://script.google.com/macros/s/AKfycbzRLP69-CHnK3duxly9EXcAmhJr1WVmCCqcYtMhF4CYF05yR3Q9s9nV41RQc0ijsKSC/exec';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
