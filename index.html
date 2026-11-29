@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แผนงานวิจัย FF70</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ทำงานจริง อ่านง่าย เป็นระบบ แต่มีกลิ่นอีสาน
+   IDEA: ผ้าขิดหนึ่งผืน — แต่ละเดือนคือหนึ่งแถวลาย แต่ละรายการคือหนึ่งดอกขิด
+   PICTURE: แถบลายขิดสีครามกับใบตองตึงแห้ง และตัวเลขงบรวม
+   COLOUR+TYPE: ครามเข้ม ดินแดงศิลาแลง ทองใบไม้แห้ง บนพื้นฝ้ายขาว · Anuphan + IBM Plex Sans Thai Looped
+   LAYOUT: ส่วนหัวลายผ้า แท็บ 6 หน้า เนื้อหากว้างไม่เกิน 1240px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#11162b);--card:light-dark(#ffffff,#19203d);--ink:light-dark(#18203f,#eef0f7);--mute:light-dark(#5d6378,#a9afc4);
+--line:light-dark(#e6e1d6,#2b3356);--indigo:#23305e;--indigo2:light-dark(#23305e,#8fa2e6);--earth:light-dark(#a8432a,#e2876d);--leaf:#c8922e;--leafsoft:light-dark(#f6ead1,#3a3220);--tint:light-dark(#f1efe8,#1f2747);
+--c-wage:#4a5fa8;--c-mat:#c8922e;--c-trav:#2f7f86;--c-event:#a8432a;--c-cont:#8a4f7d;--c-data:#6e7d3a;--c-none:#9a9a9a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Anuphan,"IBM Plex Sans Thai Looped",sans-serif;line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px}.mute{color:var(--mute)}.small{font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--indigo);color:#fff;position:relative;overflow:hidden;border-bottom:14px solid #a8432a;box-shadow:inset 0 -4px 0 #c8922e}
+.khit{position:absolute;inset:0;opacity:.95}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding-top:44px;padding-bottom:34px;align-items:end}
+.hero h1{font-size:clamp(28px,4vw,46px);font-weight:700}
+.hero .sub{color:#d9def2;margin-top:12px;max-width:60ch}
+.big{background:rgba(17,22,43,.72);backdrop-filter:blur(2px);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px 20px}
+.big .num{font-size:clamp(40px,6vw,60px);color:#f3c766;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.facts div{font-size:13px;color:#cfd5ec}.facts b{display:block;font:600 20px Anuphan,sans-serif;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:14px 14px 12px;text-decoration:none;color:var(--mute);font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--earth)}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+main section{display:none;padding:32px 0 56px}main section.on{display:block}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kicker{font-size:14px;color:var(--earth);font-weight:600;margin-bottom:4px}
+ul.clean{margin:6px 0 0;padding-left:20px}ul.clean li{margin:3px 0}
+.chg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.chg div{padding:8px 0;border-bottom:1px solid var(--line)}.chg .d{font-weight:600;white-space:nowrap;text-align:right}
+.up{color:var(--earth)}.dn{color:#2f7f86}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:a}
+.loop div{border-top:4px solid var(--indigo2);padding-top:10px}.loop div:nth-child(2){border-color:var(--leaf)}.loop div:nth-child(3){border-color:var(--earth)}.loop div:nth-child(4){border-color:var(--c-data)}
+.loop b{display:block;font-family:Anuphan,sans-serif}
+.phase{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.phase .tag{font:700 22px Anuphan,sans-serif}.phase .m{font-size:14px;color:var(--mute)}
+.dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px;margin-top:8px}.dl dt{color:var(--mute)}.dl dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);background:var(--tint)}td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--leafsoft);font-weight:600}tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.gantt{display:grid;grid-template-columns:minmax(180px,2.2fr) repeat(12,minmax(26px,1fr)) 48px;font-size:14px;min-width:760px}
+.gantt>div{padding:7px 4px;border-bottom:1px solid var(--line)}
+.gantt .h{font-weight:600;color:var(--mute);text-align:center;font-size:13px}
+.gantt .bar{display:flex;align-items:center;padding:7px 1px}.gantt .bar i{display:block;width:100%;height:16px;border-radius:4px}.gantt .w{text-align:right;color:var(--mute)}
+.gantt .trip{text-align:center;color:var(--c-trav);font-weight:700}
+.gantt .money{text-align:center;font-size:12px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:10px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hbar{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 96px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.hbar .t{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}.hbar .t i{display:block;height:100%;border-radius:7px}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:220px;border-bottom:1px solid var(--ink);padding-top:22px}
+.cols .c{display:flex;flex-direction:column-reverse;height:100%;position:relative;cursor:pointer;border-radius:4px}
+.cols .c span{display:block}.cols .c em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap}
+.cols .c.sel{outline:2px solid var(--leaf);outline-offset:2px}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;text-align:center;color:var(--mute);margin-top:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+select,input[type=search]{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--indigo2);color:var(--indigo2);background:transparent;border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.sum b{display:block;font:700 24px Anuphan,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.month{margin-top:22px}.month h3{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr) 110px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item .dot{width:12px;height:12px;border-radius:50%;margin-top:7px}
+.item .amt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .meta{font-size:13px;color:var(--mute)}
+.item details{margin-top:6px;font-size:14px}.item summary{cursor:pointer;color:var(--indigo2);min-height:28px}
+.item .ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.item .ev div{background:var(--tint);border-radius:8px;padding:10px 12px;white-space:pre-line}
+.paid{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-top:6px;cursor:pointer;min-height:32px}
+.paid input{width:18px;height:18px;accent-color:var(--c-data)}
+.item.done .amt{color:var(--c-data)}
+.badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--mute);margin-right:4px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.leaf{opacity:.35}.hero{grid-template-columns:minmax(0,1fr);padding-top:30px}.g2{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phase{grid-template-columns:minmax(0,1fr);gap:6px}.dl{grid-template-columns:minmax(0,1fr)}.dl dt{margin-top:6px}.item{grid-template-columns:18px minmax(0,1fr) 86px;gap:8px}.item .ev{grid-template-columns:minmax(0,1fr)}
+.hbar{grid-template-columns:minmax(0,1fr) 90px}.hbar .t{grid-column:1/3;order:3}.cols em{display:none}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp td,.stack tr.tot td{padding-inline-start:0}.stack tr.grp td::before,.stack tr.tot td::before{display:none}}
+@media print{nav,.filters,.btn,.khit{display:none}header{background:#fff;color:#000}main section{display:block!important;page-break-before:always}.big{background:none}}
+@media(prefers-reduced-motion:no-preference){.hbar .t i,.cols .c span{transition:height .3s,width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<svg class="khit" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 400">
+<defs>
+<pattern id="kp" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M24 4 44 24 24 44 4 24Z" fill="none" stroke="#3a4a86" stroke-width="2"/>
+<path d="M24 14 34 24 24 34 14 24Z" fill="#2c3a72"/>
+<path d="M24 20 28 24 24 28 20 24Z" fill="#c8922e" opacity=".55"/>
+</pattern>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#23305e"/><stop offset=".45" stop-color="#23305e" stop-opacity=".85"/><stop offset="1" stop-color="#23305e" stop-opacity="0"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b252"/><stop offset="1" stop-color="#a8432a"/></linearGradient>
+</defs>
+<rect width="1200" height="400" fill="url(#kp)"/>
+<rect width="1200" height="400" fill="url(#fade)"/>
+<g class="leaf" transform="translate(1010 210) rotate(-28)">
+<path d="M0-170C90-120 105 40 0 170-105 40-90-120 0-170Z" fill="url(#lf)" opacity=".9"/>
+<path d="M0-160V175" stroke="#5a2414" stroke-width="3" opacity=".6"/>
+<g stroke="#5a2414" stroke-width="2" opacity=".45" fill="none"><path d="M0-110 52-80M0-70 64-36M0-30 68 6M0 10 62 46M0 50 50 84M0-110-52-80M0-70-64-36M0-30-68 6M0 10-62 46M0 50-50 84"/></g>
+</g>
+</svg>
+<div class="wrap hero">
+<div>
+<div class="kicker" style="color:#f3c766">ทุน FF ปีงบประมาณ 2570 · โครงการต่อเนื่องปีที่ 2</div>
+<h1>แผนงานวิจัย ระเบียบวิธี และงบประมาณ</h1>
+<p class="sub">การพัฒนาห่วงโซ่คุณค่าและรูปแบบการตลาดผลิตภัณฑ์เพิ่มมูลค่าจากเศษชีวมวลป่าชุมชน · ป่าชุมชนตำบลกุดหมากไฟ อำเภอหนองวัวซอ จังหวัดอุดรธานี</p>
+</div>
+<div class="big">
+<div class="small" style="color:#cfd5ec">งบประมาณที่เสนอขอ (บาท)</div>
+<div class="num" id="heroTotal">220,000</div>
+<div class="facts">
+<div><b>12 เดือน</b>ต.ค. 69 – ก.ย. 70</div>
+<div><b>5 ระยะ</b>11 กิจกรรม</div>
+<div><b>5 ครั้ง</b>ลงพื้นที่อุดรธานี</div>
+</div>
+</div>
+</div>
+</header>
+<nav aria-label="ส่วนของแผน"><div class="wrap" id="tabs">
+<a href="#overview">ภาพรวม</a><a href="#method">ระเบียบวิธี</a><a href="#timeline">ตารางเวลา</a><a href="#budget">งบประมาณ</a><a href="#monthly">ทำอะไร เดือนไหน</a><a href="#outputs">ผลผลิตและตัวชี้วัด</a>
+</div></nav>
+<main class="wrap">
+
+<section id="overview">
+<div class="grid g2">
+<div>
+<div class="kicker">แนวคิดหลัก</div>
+<h2>ใบไม้จากป่าที่มีคนดูแล คือหลักฐานว่าป่ายังอยู่เพราะมีคนเฝ้า</h2>
+<p>ปีที่ 1 พัฒนาวัสดุแผ่นใบไม้ป่าเต็งรังผสมกลีเซอรีนได้สำเร็จและผลิตเป็นกระจาดได้จริง ปีที่ 2 พาวัสดุและทักษะนี้ไปสู่ตลาดวงกว้างด้วยผลิตภัณฑ์ที่<b>ทำง่าย ขายได้ ขายเร็ว</b> ใช้วัสดุน้อย ราคาเข้าถึงได้ และตรงกับพฤติกรรมการซื้อของนักท่องเที่ยว</p>
+<p>ใช้ CDE Model ถอดอัตลักษณ์วิถีอีสานกับป่า แล้วแปลงเป็นคอลเลกชันงานสานชิ้นเล็ก ระบบแบรนด์ และเรื่องเล่าผ่านแท็ก QR ที่พาผู้ซื้อไปพบเสียงของช่าง คอนเซ็ปต์ รูปทรง และมาสคอตได้มาจากการถอดอัตลักษณ์ร่วมกับชุมชน ไม่กำหนดไว้ก่อน และโครงการ<b>ไม่อ้างผลด้านการลดไฟป่า</b></p>
+</div>
+<div class="card">
+<div class="kicker">สิ่งที่เปลี่ยนจากแผนฉบับก่อน</div>
+<p class="small mute">เทียบกับแผน 220,000 บาท 41 รายการ (16 พ.ย. 69) · งบรวมเท่าเดิม</p>
+<div class="chg" id="changes"></div>
+</div>
+</div>
+
+<h3 style="margin-top:34px">กรอบแนวคิด: วงจร 4 แกน</h3>
+<div class="loop">
+<div><b>1 ชุมชนกับการดูแลป่า</b><span class="small mute">อัตลักษณ์ ทุนวัฒนธรรม และความภาคภูมิใจ</span></div>
+<div><b>2 ถอดรหัสและออกแบบ</b><span class="small mute">แปลงเป็นสัญญะด้วย CDE Model</span></div>
+<div><b>3 การรับรู้ของคนภายนอก</b><span class="small mute">เรื่องเล่าส่งถึงนักท่องเที่ยว</span></div>
+<div><b>4 ห่วงโซ่คุณค่าและการตลาด</b><span class="small mute">รายได้และการเห็นคุณค่าย้อนกลับสู่แกน 1</span></div>
+</div>
+
+<div class="grid g2" style="margin-top:28px">
+<div class="card"><h3>วัตถุประสงค์</h3><ol class="clean" id="objs"></ol></div>
+<div class="card"><h3>สมมติฐาน (ทดสอบในระยะที่ 3)</h3><ul class="clean" id="hyps"></ul>
+<p class="small mute" style="margin-top:10px">ตัวแปรต้น: เรื่องเล่าที่มีใบไม้เป็นสัญญะ (มี/ไม่มี) · ตัวแปรส่งผ่าน: การถูกดึงเข้าสู่เรื่องเล่า การรับรู้ความแท้ การเห็นคุณค่าของชุมชน · ตัวแปรตาม: ความตั้งใจสนับสนุน (ซื้อ มาเยือน บอกต่อ) และความเต็มใจจ่าย</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>คำถามการวิจัย</h3><ol class="clean" id="rqs"></ol></div>
+</section>
+
+<section id="method">
+<div class="kicker">ระเบียบวิธี</div>
+<h2>ผสานวิธี ภายใต้การวิจัยผ่านการออกแบบและการวิจัยเชิงปฏิบัติการแบบมีส่วนร่วม</h2>
+<p class="mute" style="max-width:75ch">ระยะที่ 1 ใช้แบบแผนเชิงอธิบายตามลำดับ (สำรวจก่อน แล้วสัมภาษณ์อธิบายผล) ระยะที่ 3 ใช้แบบแผนแบบฝังตัว (สัมภาษณ์ผู้เข้าร่วมบางส่วนหลังการทดลอง) อ้างอิง Creswell &amp; Plano Clark (2018)</p>
+<div id="phases"></div>
+<div class="grid g2" style="margin-top:12px">
+<div class="card"><h3>โควตานักท่องเที่ยวระยะที่ 1 (400 คน)</h3>
+<p class="small mute">Yamane (1967) ±5% จากผู้เยี่ยมเยือนอุดรธานีปี 2568 จำนวน 5,161,317 คน · อายุ 18 ปีขึ้นไป ไม่มีภูมิลำเนาในอุดรธานี และซื้อหรือตั้งใจซื้อของที่ระลึก</p>
+<div id="quota"></div></div>
+<div class="card"><h3>จริยธรรมและความน่าเชื่อถือ</h3><ul class="clean">
+<li>ยื่นขอรับรองจริยธรรมการวิจัยในมนุษย์ในเดือนที่ 1 ก่อนเก็บข้อมูล และขอความยินยอมการใช้เสียงและภาพ</li>
+<li>ทำข้อตกลงเรื่องความเป็นเจ้าของแบบ แบรนด์ และการแบ่งรายได้ก่อนทดลองตลาด ใช้ความเชื่อหรือเรื่องศักดิ์สิทธิ์เฉพาะเมื่อชุมชนยินยอม</li>
+<li>หน้าเรื่องเล่าไม่เก็บข้อมูลส่วนบุคคลเกินจำเป็น ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562</li>
+<li>ข้อมูลเชิงคุณภาพใช้การตรวจสอบสามเส้าและการตรวจสอบโดยผู้ให้ข้อมูล</li>
+<li>คุณภาพเครื่องมือ: IOC ≥ 0.50 (ผู้ทรงคุณวุฒิ 3 คน) · แปลย้อนกลับ · ทดลองใช้ 30 คน α ≥ .70</li></ul></div>
+</div>
+</section>
+
+<section id="timeline">
+<div class="kicker">ตารางเวลา 12 เดือน</div>
+<h2>จุดตัดสินใจอยู่ที่สิ้นเดือนที่ 7 ก่อนทดสอบกับคนภายนอก</h2>
+<p class="mute">ระบบการออกแบบและมาตรฐานการควบคุมคุณภาพต้องพร้อมก่อนเข้าสู่ระยะที่ 3 · ตัวเลขด้านขวาคือร้อยละของกิจกรรมในปีงบประมาณ ตามแบบฟอร์ม</p>
+<div class="legend" id="phLegend"></div>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+<h3 style="margin-top:28px">ลงพื้นที่อุดรธานี 5 ครั้ง (ครั้งละ 11,200 บาท)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>ครั้ง</th><th>เดือน</th><th>ระยะ</th><th>งานในพื้นที่</th></tr></thead><tbody id="trips"></tbody></table></div>
+</section>
+
+<section id="budget">
+<div class="kicker">งบประมาณ 220,000 บาท</div>
+<h2 id="budgetTitle"></h2><p class="mute" id="budgetSub"></p>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>ตามหมวดค่าใช้จ่าย</h3><div id="byCat"></div></div>
+<div class="card"><h3>ตามระยะการวิจัย</h3><div id="byPhase"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>งบรายเดือน</h3><p class="small mute">คลิกแท่งเพื่อดูรายการของเดือนนั้น</p>
+<div class="cols" id="cols"></div><div class="mlab" id="mlab"></div><div class="legend" id="catLegend"></div></div>
+<h3 style="margin-top:28px">ตาราง 4.1 แผนการใช้จ่ายงบประมาณ (ตามแบบฟอร์ม)</h3>
+<div class="scroll"><table class="stack" id="formTable"></table></div>
+<p class="small mute" style="margin-top:10px">ร่วมลงทุนแบบ in-kind: เทศบาลตำบลกุดหมากไฟ 15,000 บาท (สถานที่ บุคลากร พื้นที่จำหน่าย และการประชาสัมพันธ์) · คณะกรรมการป่าชุมชนและกลุ่มช่าง (สถานที่ แรงงาน และองค์ความรู้ท้องถิ่น) · ไม่มีค่าครุภัณฑ์ ค่าสาธารณูปโภค และค่าเดินทางต่างประเทศ</p>
+</section>
+
+<section id="monthly">
+<div class="kicker">ทำอะไร เดือนไหน ใช้งบเท่าไร ต้องขอเอกสารอะไร</div>
+<h2>แผนรายเดือนสำหรับลงมือทำและเบิกจ่าย</h2>
+<div class="filters">
+<div class="chips" id="mChips" role="group" aria-label="เลือกเดือน"></div>
+</div>
+<div class="filters">
+<select id="fCat" aria-label="หมวดงบ"></select>
+<select id="fPh" aria-label="ระยะ"></select>
+<input type="search" id="fQ" placeholder="ค้นหา เช่น ลงพื้นที่ ใบเสร็จ" aria-label="ค้นหา">
+<label class="paid"><input type="checkbox" id="fMoney"> เฉพาะรายการที่ใช้งบ</label>
+<button class="btn" id="reset" type="button">ล้างตัวกรอง</button>
+</div>
+<div class="sum" id="sum"></div>
+<div id="list"></div>
+<p class="small mute" style="margin-top:16px">ช่อง "เบิกแล้ว" บันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น · หลักฐานเบิกจ่ายเป็นแนวทางทั่วไป ควรตรวจกับงานการเงินของสถาบันวิจัยและพัฒนา มรภ.สวนสุนันทา ก่อนเบิกจริง</p>
+</section>
+
+<section id="outputs">
+<div class="kicker">ผลผลิต ผลลัพธ์ ผลกระทบ</div>
+<h2>สิ่งที่ส่งมอบเมื่อจบปีที่ 2</h2>
+<div class="grid g4" id="kpis" style="margin:16px 0"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>ผลผลิต</th><th>ประเภท</th><th>รายละเอียด</th><th class="r">จำนวน</th></tr></thead><tbody id="outs"></tbody></table></div>
+<div class="grid g3" style="margin-top:20px">
+<div class="card"><h3>ด้านเศรษฐกิจ</h3><p class="small">รายได้ครัวเรือนของช่างเพิ่มขึ้น (เป้าหมาย ≥ 20% จากข้อมูลฐาน ปรับหลังเก็บข้อมูลฐาน) สัดส่วนราคาที่ตกถึงชุมชนสูงขึ้น ช่องทางขายต่อเนื่อง ≥ 2 ช่องทาง และ SROI แบบคาดการณ์มากกว่า 1 : 1</p></div>
+<div class="card"><h3>ด้านสังคม</h3><p class="small">ชุมชนภาคภูมิใจและมั่นใจในบทบาทผู้ดูแลป่ามากขึ้น คนรุ่นใหม่เป็นผู้เล่าเรื่องของชุมชน วิถีอีสานได้รับการบันทึกและส่งต่อ (SDG 11.4)</p></div>
+<div class="card"><h3>ด้านสิ่งแวดล้อม</h3><p class="small">เกิดทางอ้อมผ่านรายได้ส่วนหนึ่งที่สนับสนุนกิจกรรมดูแลป่าตามข้อตกลงชุมชน และการตระหนักรู้ที่เพิ่มแรงสนับสนุน (SDG 15) ใช้ชีวมวลที่ร่วงตามธรรมชาติ ไม่ตัดต้นไม้</p></div>
+</div>
+<div class="grid g2" style="margin-top:20px">
+<div class="card"><h3>คณะผู้วิจัย</h3><div id="team"></div></div>
+<div class="card"><h3>ความพร้อม</h3>
+<div class="hbar"><span>TRL</span><div class="t"><i style="width:66%;background:var(--leaf)"></i></div><span class="v">4 → 6</span></div>
+<div class="hbar"><span>SRL</span><div class="t"><i style="width:66%;background:var(--earth)"></i></div><span class="v">3 → 6</span></div>
+<p class="small mute">TRL 6: ต้นแบบผ่านการทดสอบสมบัติวัสดุและทดลองจำหน่ายในสภาพแวดล้อมจริง · SRL 6: สาธิตแนวทางร่วมกับชุมชน ผู้ประกอบการ และนักท่องเที่ยวในสภาพจริง</p>
+<h3 style="margin-top:14px">ผลลัพธ์ที่ตามมา</h3>
+<ul class="clean small"><li>บทความตอบรับหรือตีพิมพ์ใน Scopus ภายใน 1–2 ปีหลังโครงการ</li><li>ถ่ายทอดกระบวนการผลิตและมาตรฐานคุณภาพให้กลุ่มช่างผลิตได้เอง</li><li>ผู้ประกอบการหรือองค์กรสั่งซื้อต่อเนื่องอย่างน้อย 1 ราย</li><li>ส่งผลงานประกวด เช่น DEmark · ใช้ประกอบการขอตำแหน่งรองศาสตราจารย์</li><li>เสนอขอทุนต่อยอดเพื่อขยายผลสู่ป่าชุมชนอื่น</li></ul></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">ที่มา: ข้อเสนอโครงการ FF70 ฉบับสมบูรณ์ (ฉบับแก้ไข) และรายงานการวิจัยบทที่ 1–3 · การกระจายงบรายเดือนเป็นแผนที่จัดตามช่วงกิจกรรมในตารางเวลา ปรับได้ตามการเบิกจริง · ผศ.ดร.ขวัญใจ สุขก้อน หัวหน้าโครงการ · มหาวิทยาลัยราชภัฏสวนสุนันทา</div></footer>
+
+<script>
+{
+const M=['ต.ค. 69','พ.ย. 69','ธ.ค. 69','ม.ค. 70','ก.พ. 70','มี.ค. 70','เม.ย. 70','พ.ค. 70','มิ.ย. 70','ก.ค. 70','ส.ค. 70','ก.ย. 70'];
+const PH={P0:['เตรียมการ','#7d8299'],P1:['ระยะ 1 ศึกษาบริบท','#23305e'],P2a:['ระยะ 2ก ถอดอัตลักษณ์','#c8922e'],P2b:['ระยะ 2ข ออกแบบร่วม','#a8432a'],P3:['ระยะ 3 ทดสอบและตลาด','#2f7f86'],P4:['ระยะ 4 ผลกระทบ','#6e7d3a'],PUB:['เผยแพร่บทความ','#8a4f7d']};
+const CAT={wage:'ค่าจ้าง',mat:'ค่าวัสดุ',trav:'ค่าเดินทาง',event:'ค่าจัดกิจกรรม',cont:'ค่าจ้างเหมาและบริการ',data:'ค่าใช้จ่ายเก็บข้อมูล',none:'ไม่ใช้งบ'};
+const ACT=[null,
+ ['เวทีชี้แจงโครงการและยื่นขอรับรองจริยธรรม','P0',[1,1],5],
+ ['ระยะที่ 1 ศึกษาบริบท ห่วงโซ่คุณค่าเดิม พฤติกรรมผู้บริโภค และข้อมูลฐาน','P1',[1,3],10],
+ ['ระยะที่ 2ก ถอดอัตลักษณ์วิถีอีสานกับป่า','P2a',[2,4],15],
+ ['ระยะที่ 2ข พัฒนาคอนเซ็ปต์และระบบการออกแบบร่วมกับชุมชน','P2b',[4,7],20],
+ ['อบรมการผลิต การควบคุมคุณภาพ และการเล่าเรื่อง','P2b',[5,7],10],
+ ['ร่างและส่งบทความ P1','PUB',[4,6],5],
+ ['ระยะที่ 3ก ทดลองการรับรู้กับนักท่องเที่ยว','P3',[8,9],8],
+ ['ระยะที่ 3ข ทดลองตลาด 3 ช่องทาง','P3',[8,10],10],
+ ['ระยะที่ 4 วิเคราะห์ห่วงโซ่ใหม่ ความภาคภูมิใจ และผลตอบแทนทางสังคม','P4',[10,12],10],
+ ['ร่างและส่งบทความ P2','PUB',[10,11],4],
+ ['คืนข้อมูลชุมชน จัดแสดงผลงาน และจัดทำรายงานฉบับสมบูรณ์','P4',[11,12],3]];
+// รายการงบตามแบบฟอร์ม 4.1: id, กลุ่ม, ชื่อ, หมวด, สูตร, จำนวนเงิน
+const FORM=[
+ ['W1','1. ค่าจ้าง','ผู้ประสานงานชุมชน (บุคคลภายนอก)','wage','1 คน × 10 เดือน × 1,000',10000],
+ ['W2','1. ค่าจ้าง','ผู้ช่วยเก็บข้อมูลภาคสนาม (บุคคลภายนอก) วันละ 400 บาท','wage','4 คน × 5 วัน × 400',8000],
+ ['M1','2.1 ค่าวัสดุ','วัสดุผลิตต้นแบบ','mat','1 ชุด',6000],
+ ['M2','2.1 ค่าวัสดุ','ชุด cultural probes','mat','10 ชุด × 200',2000],
+ ['M3','2.1 ค่าวัสดุ','แท็กคิวอาร์โค้ดและบรรจุภัณฑ์','mat','1 งาน',3400],
+ ['M4','2.1 ค่าวัสดุ','วัสดุสำนักงาน','mat','1 ชุด',1000],
+ ['U1','2.2 ค่าใช้สอย','เดินทางลงพื้นที่อุดรธานี','trav','1 ทีม × 5 ครั้ง × 11,200',56000],
+ ['U2','2.2 ค่าใช้สอย','กิจกรรมกับชุมชน','event','6 ครั้ง × 5,000',30000],
+ ['U3','2.2 ค่าใช้สอย','ช่างผลิตต้นแบบและชิ้นงาน','cont','1 งาน',20000],
+ ['U4','2.2 ค่าใช้สอย','ผู้ให้ข้อมูลหลัก','data','20 คน × 300',6000],
+ ['U5','2.2 ค่าใช้สอย','ผู้ทรงคุณวุฒิตรวจเครื่องมือ','data','3 คน × 1,000',3000],
+ ['U6','2.2 ค่าใช้สอย','ผู้ทรงคุณวุฒิประเมินผลงาน','data','5 คน × 1,000',5000],
+ ['U7','2.2 ค่าใช้สอย','ทดสอบสมบัติวัสดุ','cont','1 งาน',6000],
+ ['U8','2.2 ค่าใช้สอย','โดเมนและพื้นที่เว็บ','cont','1 ปี',2000],
+ ['U9','2.2 ค่าใช้สอย','ผลิตสื่อเรื่องเล่า','cont','1 งาน',8000],
+ ['U10','2.2 ค่าใช้สอย','จัดแสดงผลงานและ lookbook','event','1 งาน',12000],
+ ['U11','2.2 ค่าใช้สอย','ทดลองตลาด','event','1 งาน',6000],
+ ['U12','2.2 ค่าใช้สอย','ของที่ระลึกผู้ตอบแบบสอบถาม ระยะที่ 3','data','240 คน × 40',9600],
+ ['U13','2.2 ค่าใช้สอย','ตรวจภาษาอังกฤษบทความ','cont','2 เรื่อง × 7,000',14000],
+ ['U14','2.2 ค่าใช้สอย','ของที่ระลึกผู้ตอบแบบสอบถาม ระยะที่ 1','data','400 คน × 25',10000],
+ ['U15','2.2 ค่าใช้สอย','ผู้ให้สัมภาษณ์เชิงลึก (นักท่องเที่ยว)','data','20 คน × 100',2000]];
+const FM=Object.fromEntries(FORM.map(f=>[f[0],f]));
+const EV={
+ wage:'ใบสำคัญรับเงิน + สำเนาบัตรประชาชนผู้รับเงิน\nรายงานผลการปฏิบัติงาน\nสัญญา/บันทึกจ้าง (แนบงวดแรก)',
+ mat:'ใบเสนอราคา (ถ้าต้องใช้)\nใบส่งของ/ใบกำกับภาษี/ใบเสร็จในนามมหาวิทยาลัย\nใบตรวจรับพัสดุ',
+ trav:'บันทึกขออนุมัติเดินทาง\nแบบรายงานการเดินทาง (แบบ 8708)\nใบเสร็จค่าที่พัก ค่าเช่ารถ ค่าน้ำมัน\nใบรับรองแทนใบเสร็จ (บก.111) กรณีไม่มีใบเสร็จ',
+ event:'กำหนดการ/หนังสือเชิญ\nรายชื่อผู้เข้าร่วมพร้อมลายมือชื่อ\nใบเสร็จค่าอาหารและอาหารว่าง\nภาพถ่ายกิจกรรม',
+ cont:'ใบเสนอราคา\nใบสั่งจ้าง/สัญญาจ้าง\nใบส่งมอบงาน + ใบตรวจรับ\nใบแจ้งหนี้/ใบเสร็จรับเงิน\nหนังสือรับรองหักภาษี ณ ที่จ่าย (ถ้ามี)',
+ data:'หนังสือเชิญ\nใบสำคัญรับเงิน + สำเนาบัตรประชาชน\nรายชื่อผู้ให้ข้อมูล/ผู้ทรงคุณวุฒิ',none:'–'};
+const GIFT='ใบเสร็จการซื้อของที่ระลึก\nรายชื่อและลายมือชื่อผู้รับ (ไม่บันทึกคำตอบคู่กับชื่อ)';
+const LANG='ใบเสนอราคา\nInvoice/ใบเสร็จรับเงิน\nใบรับรองการตรวจภาษา\nไฟล์ต้นฉบับก่อน–หลังตรวจ';
+const TRIP=t=>'ขออนุมัติเดินทางล่วงหน้าอย่างน้อย 1 สัปดาห์ · จองที่พักและรถ · '+t;
+const COOR=(m,a)=>[m,a,'ผู้ประสานงานชุมชน · ประสานช่าง นัดหมาย ดูแลหน้าเรื่องเล่า','W1','ค่าจ้างผู้ประสานงานชุมชน',1,'เดือน',1000,'แบบรายงานผลงานรายเดือน'];
+// เดือน, กิจกรรม, สิ่งที่ทำ, รายการฟอร์ม, รายการค่าใช้จ่าย, จำนวน, หน่วย, ราคา, สิ่งที่ต้องเตรียม, หลักฐาน(ถ้าต่างจากหมวด)
+const R=[
+ [1,1,'ยื่นขอรับรองจริยธรรมการวิจัยในมนุษย์','','–',0,'',0,'โครงร่างการวิจัย · เครื่องมือวิจัยทุกชุด · เอกสารชี้แจงและใบยินยอม (C-1)'],
+ [1,1,'เวทีชี้แจงโครงการ ชุมชนตัดสินใจเข้าร่วม กำหนดบทบาท ตกลงหลักการแบ่งผลประโยชน์','U2','อาหารและอาหารว่าง เวทีชี้แจง',1,'ครั้ง',5000,'นัดผู้นำชุมชนและเทศบาล · สไลด์ชี้แจง · ร่างข้อตกลง · ใบลงชื่อ'],
+ [1,1,'ลงพื้นที่ครั้งที่ 1 (4 วัน ปลาย ต.ค.–ต้น พ.ย.) · เวทีชี้แจง คัดเลือกผู้ประสานงาน อบรมผู้ช่วยเก็บข้อมูล 4 คน เวทีห่วงโซ่คุณค่า สัมภาษณ์ผู้ให้ข้อมูลหลัก','U1','ค่าเดินทาง ที่พัก ค่าเช่ารถ',1,'ทีม',11200,TRIP('คู่มือผู้เก็บข้อมูลและแท็บเล็ต')],
+ [1,1,'จัดซื้อวัสดุสำนักงาน','M4','วัสดุสำนักงาน',1,'ชุด',1000,'รายการวัสดุที่ต้องใช้'],
+ [1,2,'ผู้ทรงคุณวุฒิตรวจความตรงของเครื่องมือ (IOC ≥ 0.50)','U5','ค่าตอบแทนผู้ทรงคุณวุฒิ',3,'คน',1000,'แบบสอบถามและแบบวัดฉบับร่าง · แบบประเมิน IOC · หนังสือเชิญ'],
+ [2,2,'เวทีทำแผนที่ห่วงโซ่คุณค่าแบบมีส่วนร่วม · จับเวลาและต้นทุนต่อชิ้น (T1-2)','U2','อาหารและอาหารว่าง เวทีห่วงโซ่คุณค่า',1,'ครั้ง',5000,'แผ่นแผนที่ห่วงโซ่ · แบบบันทึกเวลาและต้นทุน'],
+ [2,2,'สัมภาษณ์เชิงลึกผู้ให้ข้อมูลหลัก 15–20 คน และร้านของที่ระลึก 6–8 ร้าน ผู้ซื้อองค์กร 3–5 ราย (T1-1)','U4','ค่าตอบแทนผู้ให้ข้อมูลหลัก',20,'คน',300,'แนวคำถาม · เครื่องบันทึกเสียง · ใบยินยอม'],
+ [2,2,'สำรวจนักท่องเที่ยวชุดแรก 200 คน · ตัวเมืองและสนามบิน 120 คำชะโนด 80 (T1-3)','W2','ค่าจ้างผู้ช่วยเก็บข้อมูล 4 คน × 3 วัน',12,'คน-วัน',400,'แบบสอบถามที่ผ่าน IOC และ α ≥ .70 · แท็บเล็ต · ตารางโควตา · ใบลงเวลา','ใบสำคัญรับเงิน + สำเนาบัตรประชาชนผู้รับเงิน\nใบลงเวลาปฏิบัติงานรายวัน\nบันทึกจ้าง'],
+ [2,2,'ของที่ระลึกผู้ตอบแบบสอบถามชุดแรก','U14','ของที่ระลึกผู้ตอบแบบสอบถาม ระยะที่ 1',200,'คน',25,'สั่งของที่ระลึกล่วงหน้า · แบบลงชื่อรับ',GIFT],
+ [2,2,'วัดความภาคภูมิใจข้อมูลฐาน สมาชิกชุมชนประมาณ 30 คน (T1-4)','','–',0,'',0,'แบบวัดที่ผ่าน IOC · รายชื่อสมาชิกที่เข้าร่วม'],
+ [2,3,'จัดทำและแจกชุดเครื่องมือสำรวจวัฒนธรรมด้วยตนเอง (T2A-1)','M2','ชุด cultural probes',10,'ชุด',200,'การ์ดคำถาม · แผนที่ชีวิตกับป่า · สมุดบันทึก · คู่มือการใช้'],
+ COOR(2,2),
+ [3,3,'เวทีเล่าเรื่องวิถีอีสานกับป่า + บันทึกประวัติศาสตร์บอกเล่าผู้สูงอายุ 6–8 คน (T2A-2, T2A-3)','U2','อาหารและอาหารว่าง เวทีเล่าเรื่อง',1,'ครั้ง',5000,'แนวคำถาม · ใบยินยอมใช้เสียงและภาพ · อุปกรณ์บันทึก'],
+ [3,3,'ลงพื้นที่ครั้งที่ 2 (3 วัน) · เก็บชุด probes เวทีเล่าเรื่อง สัมภาษณ์นักท่องเที่ยว','U1','ค่าเดินทาง ที่พัก ค่าเช่ารถ',1,'ทีม',11200,TRIP('นัดผู้สูงอายุและนักท่องเที่ยวที่ยินดีให้สัมภาษณ์')],
+ [3,2,'สำรวจนักท่องเที่ยวชุดสอง 200 คน · บ้านเชียง 80 ทะเลบัวแดง/ธรรมชาติ 60 ออนไลน์ 60','W2','ค่าจ้างผู้ช่วยเก็บข้อมูล 4 คน × 2 วัน',8,'คน-วัน',400,'ลิงก์แบบสอบถามออนไลน์ · ตารางโควตา · ใบลงเวลา','ใบสำคัญรับเงิน + สำเนาบัตรประชาชนผู้รับเงิน\nใบลงเวลาปฏิบัติงานรายวัน'],
+ [3,2,'ของที่ระลึกผู้ตอบแบบสอบถามชุดสอง','U14','ของที่ระลึกผู้ตอบแบบสอบถาม ระยะที่ 1',200,'คน',25,'แบบลงชื่อรับ',GIFT],
+ [3,2,'สัมภาษณ์เชิงลึกนักท่องเที่ยว 15–20 คน จากผู้ตอบแบบสอบถาม (T1-5)','U15','ค่าตอบแทนผู้ให้สัมภาษณ์',20,'คน',100,'แนวคำถาม · ใบยินยอม · กลุ่มผู้ซื้อเบื้องต้นจากแบบสอบถาม'],
+ [3,2,'วิเคราะห์แบบสอบถาม: ไคสแควร์ จัดกลุ่มผู้ซื้อ ช่วงราคา (Van Westendorp) และตารางผลร่วม','','–',0,'',0,'ข้อมูลที่ลงรหัสแล้ว · ข้อมูลถอดเทปสัมภาษณ์'],
+ COOR(3,3),
+ [4,3,'วิเคราะห์เชิงสัญญวิทยา · จัดทำคลังอัตลักษณ์และรายการตัวเลือกคอนเซ็ปต์/มาสคอต (T2A-4)','','–',0,'',0,'ข้อมูลถอดเทป · ภาพจากชุด probes'],
+ [4,6,'ร่างบทความ P1 การถอดอัตลักษณ์วิถีป่าอีสานสู่สัญญะในงานออกแบบ','','–',0,'',0,'เลือกวารสารเป้าหมายใน Scopus · โครงบทความ'],
+ COOR(4,3),
+ [5,4,'เวทีคัดเลือกคอนเซ็ปต์ 3 ทิศทาง และตัดสินเรื่องมาสคอตร่วมกับชุมชน (T2B-1, T2B-2)','U2','อาหารและอาหารว่าง เวทีคัดเลือกคอนเซ็ปต์',1,'ครั้ง',5000,'บอร์ดคอนเซ็ปต์ 3 ทิศทาง · แบบให้คะแนน · เกณฑ์มาสคอต 6 ข้อ'],
+ [5,4,'ลงพื้นที่ครั้งที่ 3 (3 วัน) · คัดเลือกคอนเซ็ปต์ เริ่มผลิตต้นแบบ','U1','ค่าเดินทาง ที่พัก ค่าเช่ารถ',1,'ทีม',11200,TRIP('แบบร่างผลิตภัณฑ์')],
+ [5,4,'จัดซื้อวัสดุผลิตต้นแบบ','M1','วัสดุผลิตต้นแบบ',1,'ชุด',6000,'สเปกวัสดุ · ใบเสนอราคา'],
+ [5,4,'จ้างช่างผลิตต้นแบบและชิ้นงาน งวด 1','U3','ค่าจ้างช่างผลิต งวด 1',1,'งวด',7000,'ใบสั่งจ้าง/สัญญาจ้าง · แบบร่างผลิตภัณฑ์ 3 แบบ (T2B-3)'],
+ COOR(5,4),
+ [6,4,'จ้างช่างผลิตต้นแบบและชิ้นงาน งวด 2','U3','ค่าจ้างช่างผลิต งวด 2',1,'งวด',7000,'ตรวจรับงานงวด 1 · แบบบันทึกการผลิต (T2B-4)'],
+ [6,4,'ทดสอบสมบัติวัสดุ · ความชื้น เชื้อรา รังสียูวี การเสียดสี สารเคลือบ','U7','ค่าทดสอบสมบัติวัสดุ',1,'งาน',6000,'ชิ้นตัวอย่าง · หนังสือส่งทดสอบ',EV.cont+'\nรายงานผลการทดสอบ'],
+ [6,5,'อบรมการผลิต การควบคุมคุณภาพ (train-the-trainer ช่างแกนนำ 3–4 คน รวม ≥ 10 คน) และการเล่าเรื่อง','U2','อาหารและอาหารว่าง การอบรม',1,'ครั้ง',5000,'คู่มือการผลิตและ QC · ใบลงชื่อ'],
+ [6,6,'ตรวจภาษาอังกฤษบทความ P1 และส่งวารสาร','U13','ค่าตรวจภาษาอังกฤษ P1',1,'เรื่อง',7000,'ต้นฉบับบทความ P1',LANG],
+ COOR(6,4),
+ [7,4,'จ้างช่างผลิตต้นแบบและชิ้นงาน งวด 3','U3','ค่าจ้างช่างผลิต งวด 3',1,'งวด',6000,'ตรวจรับชิ้นงานครบทุกแบบ'],
+ [7,4,'ผู้ทรงคุณวุฒิ 5 คนประเมินผลงาน (เกณฑ์ค่าเฉลี่ย ≥ 4.00 จาก 5) (T2B-5)','U6','ค่าตอบแทนผู้ทรงคุณวุฒิ',5,'คน',1000,'ชิ้นงานต้นแบบ · แบบประเมิน · หนังสือเชิญ'],
+ [7,4,'ผลิตสื่อเรื่องเล่า · เสียงช่างเล่าเป็นภาษาอีสาน ภาพ คลิปสั้น','U9','ค่าผลิตสื่อเรื่องเล่า',1,'งาน',8000,'บทเล่าเรื่อง · ใบยินยอมของช่าง'],
+ [7,4,'ผลิตแท็กคิวอาร์โค้ดรายช่างและบรรจุภัณฑ์','M3','แท็กคิวอาร์โค้ดและบรรจุภัณฑ์',1,'งาน',3400,'ไฟล์อาร์ตเวิร์ก · ลิงก์หน้าเรื่องเล่ารายช่าง'],
+ [7,4,'เช่าโดเมนและพื้นที่เว็บหน้าเรื่องเล่า','U8','ค่าโดเมนและพื้นที่เว็บ',1,'ปี',2000,'ชื่อโดเมน · หน้าเรื่องเล่า','ใบแจ้งหนี้/ใบเสร็จจากผู้ให้บริการ (ออกในนามมหาวิทยาลัย)'],
+ [7,4,'จุดตัดสินใจ · ระบบการออกแบบและมาตรฐาน QC พร้อมก่อนเข้าระยะที่ 3','','–',0,'',0,'สรุปผลประเมินผู้เชี่ยวชาญ · ข้อตกลงความเป็นเจ้าของแบบและการแบ่งรายได้'],
+ COOR(7,4),
+ [8,7,'ทดลองการรับรู้ชุดแรก 120 คน · สุ่มด้วยซองปิดทึบทีละบล็อก 4 ซอง สัมผัสสินค้า 3 นาที (T3-1 ถึง T3-3)','U12','ของที่ระลึกผู้ตอบแบบสอบถาม ระยะที่ 3',120,'คน',40,'สื่อ 2 เงื่อนไข · บทพูดผู้เก็บข้อมูล · ซองสุ่ม · ของที่ระลึก',GIFT],
+ [8,8,'ทดลองตลาดจริง 3 ช่องทาง ต่อเนื่องเดือน 8–10 · จุดขายท่องเที่ยว ของที่ระลึกองค์กร ออนไลน์','U11','ค่าดำเนินการทดลองตลาด (บูธ ขนส่ง ฝากขาย)',1,'งาน',6000,'สินค้าพร้อมขาย · ป้ายราคา · แบบบันทึกยอดขาย ราคา และการสแกน QR · คำถามหลังซื้อ'],
+ [8,8,'ลงพื้นที่ครั้งที่ 4 (4 วัน) · ทดลองการรับรู้ เปิดจุดขาย','U1','ค่าเดินทาง ที่พัก ค่าเช่ารถ',1,'ทีม',11200,TRIP('ประสานจุดเก็บข้อมูลและจุดขาย')],
+ COOR(8,8),
+ [9,7,'ทดลองการรับรู้ชุดสอง 120 คน + สัมภาษณ์สั้นหลังการทดลอง 15–20 คน (T3-4)','U12','ของที่ระลึกผู้ตอบแบบสอบถาม ระยะที่ 3',120,'คน',40,'แบบสอบถาม · แนวสัมภาษณ์สั้น · ของที่ระลึก',GIFT],
+ [9,7,'วิเคราะห์ t-test และ PLS-SEM พร้อม bootstrapping (H1–H4) · ปรับเรื่องเล่าก่อนขายรอบต่อไป','','–',0,'',0,'ข้อมูลที่ลงรหัสแล้ว · โปรแกรมวิเคราะห์'],
+ COOR(9,8),
+ [10,9,'วัดความภาคภูมิใจซ้ำ 30 คน · ทำแผนที่ห่วงโซ่คุณค่าหลังยกระดับ เทียบสัดส่วนราคาที่ถึงชุมชน','','–',0,'',0,'แบบวัดชุดเดิม · ข้อมูลยอดขายและราคา'],
+ [10,10,'ร่างบทความ P2 ผลของเรื่องเล่าการเฝ้าป่าต่อการเห็นคุณค่าชุมชน','','–',0,'',0,'ผลการวิเคราะห์ระยะที่ 3 · โครงบทความ'],
+ COOR(10,8),
+ [11,9,'ลงพื้นที่ครั้งที่ 5 (3 วัน) · ประเมินผลกระทบ เตรียมเวทีคืนข้อมูล','U1','ค่าเดินทาง ที่พัก ค่าเช่ารถ',1,'ทีม',11200,TRIP('ร่างผลการวิจัยฉบับชุมชน')],
+ [11,10,'ตรวจภาษาอังกฤษบทความ P2 และส่งวารสาร','U13','ค่าตรวจภาษาอังกฤษ P2',1,'เรื่อง',7000,'ต้นฉบับบทความ P2',LANG],
+ [11,9,'สรุป Business Model Canvas, STP/4P และประเมิน SROI แบบคาดการณ์','','–',0,'',0,'ข้อมูลต้นทุน รายได้ และผลลัพธ์ทางสังคม'],
+ COOR(11,9),
+ [12,11,'เวทีคืนข้อมูลให้ชุมชน','U2','อาหารและอาหารว่าง เวทีคืนข้อมูล',1,'ครั้ง',5000,'สรุปผลการวิจัยฉบับชุมชน · ใบลงชื่อ'],
+ [12,11,'จัดแสดงผลงานในเทศกาลสร้างสรรค์หรืองานออกแบบ และจัดทำ lookbook','U10','ค่าจัดแสดงผลงานและ lookbook',1,'งาน',12000,'ชิ้นงานจัดแสดง · ไฟล์ lookbook · บูธ'],
+ [12,11,'จัดทำรายงานฉบับสมบูรณ์และส่งแหล่งทุน','','–',0,'',0,'ผลการวิเคราะห์ทุกระยะ · หลักฐานผลผลิตและผลลัพธ์']
+].map((r,i)=>{const f=FM[r[3]];const cat=f?f[3]:'none';return{i,m:r[0],a:r[1],task:r[2],form:r[3],item:r[4],q:r[5],u:r[6],p:r[7],amt:r[5]*r[7],prep:r[8],ev:r[9]||EV[cat],cat,ph:ACT[r[1]][1]}});
+const TOTAL=R.reduce((s,r)=>s+r.amt,0);
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const CC=k=>`var(--c-${k})`;
+// ตรวจยอดรายการฟอร์มให้ตรงกับรายเดือน
+const formSum={};R.forEach(r=>{if(r.form)formSum[r.form]=(formSum[r.form]||0)+r.amt});
+const bad=FORM.filter(f=>formSum[f[0]]!==f[5]);
+if(bad.length||TOTAL!==220000)console.warn('budget mismatch',bad,TOTAL);
+$('heroTotal').textContent=fmt(TOTAL);
+
+// ภาพรวม
+const CHG=[
+ ['สำรวจนักท่องเที่ยวระยะที่ 1','100 → 400 คน','โควตา 5 จุด'],
+ ['สัมภาษณ์เชิงลึกนักท่องเที่ยว','ใหม่','+2,000'],
+ ['ผู้ช่วยเก็บข้อมูลภาคสนาม 4 คน × 5 วัน','ใหม่','+8,000'],
+ ['ของที่ระลึกผู้ตอบแบบสอบถามระยะที่ 1','400 × 25','+10,000'],
+ ['ลงพื้นที่ 5 ครั้ง','14,000 → 11,200 ต่อครั้ง','−14,000'],
+ ['ทดลองตลาด','2 รอบ → 1 งาน ตลอด 3 เดือน','−6,000']];
+$('changes').innerHTML=CHG.map(c=>`<div>${esc(c[0])}</div><div class="mute small">${esc(c[1])}</div><div class="d ${c[2].startsWith('−')?'dn':c[2].startsWith('+')?'up':''}">${esc(c[2])}</div>`).join('');
+const OBJ=['ศึกษาระบบการดูแลป่า ทุนทางวัฒนธรรม และความภาคภูมิใจในบทบาทผู้ดูแลป่าของชุมชน ก่อนและหลังโครงการ','ถอดอัตลักษณ์วิถีชีวิตอีสานกับป่า และพัฒนาคอนเซ็ปต์ ระบบอัตลักษณ์แบรนด์ ผลิตภัณฑ์ และสื่อเรื่องเล่าร่วมกับชุมชนด้วย CDE Model','ศึกษาพฤติกรรมผู้บริโภคของที่ระลึกเพื่อการท่องเที่ยว และทดสอบผลของเรื่องเล่าต่อการตระหนักรู้ การเห็นคุณค่าของชุมชนผู้ดูแลป่า และความตั้งใจซื้อ','วิเคราะห์ห่วงโซ่คุณค่าก่อนและหลังการยกระดับ และพัฒนารูปแบบการตลาดที่ผลประโยชน์ย้อนกลับสู่ชุมชน'];
+const RQ=['ชุมชนดูแลป่าอย่างไร และการที่เรื่องของตนถูกเล่าและเห็นคุณค่าจากคนภายนอก ส่งผลต่อความภาคภูมิใจและความมั่นใจอย่างไร','องค์ประกอบอัตลักษณ์ใดเล่าเรื่องคนเฝ้าป่าได้ทรงพลังที่สุด และจะแปลงเป็นสัญญะที่ชุมชนผลิตเองได้อย่างไร','นักท่องเที่ยวซื้อของที่ระลึกอย่างไร (ราคา รูปแบบ โอกาส ช่องทาง) และเรื่องเล่าที่ใช้ใบไม้เป็นสัญญะเพิ่มการตระหนักรู้และความตั้งใจซื้อได้หรือไม่ ผ่านกลไกใด','มูลค่าเพิ่มเกิดที่ขั้นใดของห่วงโซ่ ตกอยู่กับใคร และรูปแบบการตลาดแบบใดทำให้ชุมชนได้ประโยชน์มากที่สุด'];
+const HYP=['<b>H1</b> กลุ่มที่ได้รับเรื่องเล่ามีการถูกดึงเข้าสู่เรื่องเล่าและการรับรู้ความแท้สูงกว่ากลุ่มที่ไม่ได้รับ','<b>H2</b> การถูกดึงเข้าสู่เรื่องเล่าและการรับรู้ความแท้ส่งผลบวกต่อการตระหนักรู้และการเห็นคุณค่าของชุมชน','<b>H3</b> การเห็นคุณค่าของชุมชนส่งผลบวกต่อความตั้งใจสนับสนุน (ซื้อ มาเยือน บอกต่อ) และความเต็มใจจ่าย','<b>H4</b> การถูกดึงเข้าสู่เรื่องเล่าเป็นตัวแปรส่งผ่านระหว่างเรื่องเล่ากับการเห็นคุณค่าของชุมชน'];
+$('objs').innerHTML=OBJ.map(t=>`<li>${esc(t)}</li>`).join('');
+$('rqs').innerHTML=RQ.map(t=>`<li>${esc(t)}</li>`).join('');
+$('hyps').innerHTML=HYP.map(t=>`<li>${t}</li>`).join('');
+
+// ระเบียบวิธี
+const PHD=[
+ ['P1','ระยะที่ 1','เดือน 1–3','ศึกษาบริบท ห่วงโซ่คุณค่าเดิม พฤติกรรมผู้บริโภค และข้อมูลฐาน',
+  ['เวทีชี้แจง ชุมชนตัดสินใจเข้าร่วม ตกลงหลักการแบ่งผลประโยชน์ คัดเลือกผู้ประสานงานรุ่นใหม่ 1 คน','สัมภาษณ์เชิงลึก เวทีแผนที่ห่วงโซ่คุณค่า จับเวลาและต้นทุนต่อชิ้น','สำรวจนักท่องเที่ยว 400 คนด้วยแท็บเล็ต โดยผู้ช่วยเก็บข้อมูล 4 คน ไม่บันทึกชื่อผู้ตอบ','สัมภาษณ์นักท่องเที่ยว 15–20 คนเพื่ออธิบายผลแบบสอบถาม','วัดความภาคภูมิใจข้อมูลฐาน'],
+  'ผู้ให้ข้อมูลหลัก 15–20 คน · ร้านของที่ระลึก 6–8 ร้าน · ผู้ซื้อองค์กร 3–5 ราย · นักท่องเที่ยว 400 + 15–20 คน · สมาชิกชุมชน ~30 คน','T1-1 ถึง T1-5','วิเคราะห์เชิงประเด็น · ต้นทุน-มูลค่าเพิ่มรายขั้น · สถิติเชิงพรรณนา ไคสแควร์ จัดกลุ่มผู้ซื้อ · Van Westendorp PSM · ตารางผลร่วม','กลุ่มเป้าหมายและโจทย์การออกแบบที่ทำง่ายขายเร็ว · ข้อมูลฐาน'],
+ ['P2a','ระยะที่ 2ก','เดือน 2–4','ถอดอัตลักษณ์วิถีอีสานกับป่า',
+  ['เก็บข้อมูลตามกรอบ 3 ระดับของ Lin (2007) โดยไม่กำหนดคอนเซ็ปต์หรือมาสคอตไว้ก่อน','ระดับรูปธรรม: ลายผ้าขิดและมัดหมี่ ฮูปแต้ม เครื่องจักสาน พืชสัตว์ในป่า สีของป่าตามฤดู','ระดับพฤติกรรม: ปฏิทินกิจกรรมกับป่า การหาของป่า การลาดตระเวน ฮีตสิบสอง','ระดับความหมาย: ความเชื่อเรื่องป่า ที่มาของชื่อกุดหมากไฟ สำนวนอีสาน','ชุด cultural probes ~10 ชุด · ประวัติศาสตร์บอกเล่า · เวทีเล่าเรื่อง'],
+  'ครัวเรือนและคนรุ่นใหม่ ~10 ชุด · ผู้สูงอายุ 6–8 คน · สมาชิกชุมชน 20–30 คน','T2A-1 ถึง T2A-4','สัญญวิทยา (Peirce, Barthes) ร่วมกับกรอบ Lin (2007)','คลังอัตลักษณ์วิถีอีสานกับป่า · ตัวเลือกคอนเซ็ปต์และมาสคอต'],
+ ['P2b','ระยะที่ 2ข','เดือน 4–7','พัฒนาคอนเซ็ปต์และระบบการออกแบบร่วมกับชุมชน',
+  ['พัฒนาคอนเซ็ปต์ 3 ทิศทาง ชุมชนและผู้เชี่ยวชาญร่วมคัดเลือก และตัดสินว่าควรมีมาสคอตหรือไม่','เกณฑ์มาสคอต: มีเรื่องจริงในพื้นที่ ไม่ซ้ำที่อื่น สื่อการดูแลป่า เป็นคาแรกเตอร์ได้ ชุมชนยอมรับ ใช้กับงานชิ้นเล็กได้','ระบบแบรนด์ (โลโก้ แท็ก บรรจุภัณฑ์) และคอลเลกชัน 3 แบบ ตามอรรถศาสตร์ผลิตภัณฑ์ (Krippendorff)','สื่อเรื่องเล่า: เสียงช่างภาษาอีสาน ภาพ คลิปสั้น หน้าเรื่องเล่าผ่าน QR รายช่าง','อบรมแบบวิทยากรแกนนำ ช่างแกนนำ 3–4 คน รวม ≥ 10 คน · ทดสอบสมบัติวัสดุ'],
+  'ช่าง ≥ 10 คน · สมาชิกชุมชน 20–30 คน · ผู้เชี่ยวชาญ 5 คน','T2B-1 ถึง T2B-5','ค่าเฉลี่ยและส่วนเบี่ยงเบนมาตรฐาน เกณฑ์ผ่าน ≥ 4.00','ต้นแบบ 3 แบบ · ระบบแบรนด์ · คู่มือการผลิตและ QC · จุดตัดสินใจสิ้นเดือน 7'],
+ ['P3','ระยะที่ 3','เดือน 7–10','ทดสอบการรับรู้และทดลองตลาด',
+  ['ทดลองแบบเปรียบเทียบระหว่างกลุ่ม: สินค้าพร้อมแท็กเรื่องเล่าและเสียงช่าง vs สินค้าชิ้นเดียวกันที่มีแค่แท็กข้อมูล','สุ่มด้วยซองปิดทึบทีละบล็อก 4 ซอง · สัมผัสสินค้า 3 นาที · บทพูดเดียวกัน · ตรวจการจัดกระทำ','G*Power ขั้นต่ำ 64 คน/กลุ่ม (d = 0.5, α = .05, power = .80) แต่ SEM ต้องการ ≥ 200 คน','สัมภาษณ์สั้นหลังการทดลอง 15–20 คน แล้วปรับเรื่องเล่าก่อนขาย','ทดลองตลาดจริง 3 เดือน 3 ช่องทาง เก็บยอดขาย ราคา การสแกน QR และการเล่าต่อ'],
+  'นักท่องเที่ยวไทยและต่างชาติ 240 คน (กลุ่มละ 120) + 15–20 คน','T3-1 ถึง T3-4','independent t-test · PLS-SEM พร้อม bootstrapping (Hair et al., 2022) · วิเคราะห์เชิงประเด็นตาม Hall (1980)','ผลการทดสอบ H1–H4 · ข้อมูลตลาดจริง'],
+ ['P4','ระยะที่ 4','เดือน 10–12','ห่วงโซ่ใหม่ ความภาคภูมิใจ และผลกระทบ',
+  ['แผนที่ห่วงโซ่คุณค่าหลังยกระดับ เทียบสัดส่วนราคาที่ตกถึงชุมชน','วัดความภาคภูมิใจซ้ำ เทียบข้อมูลฐาน','สรุปรูปแบบการตลาดด้วย Business Model Canvas และ STP/4P','ประเมิน SROI แบบคาดการณ์ (Nicholls et al., 2012)','เวทีคืนข้อมูลและจัดแสดงผลงาน'],
+  'สมาชิกชุมชนกลุ่มเดิม ~30 คน · ช่างและผู้ผลิต','T1-2, T1-4 (วัดซ้ำ)','paired t-test · ต้นทุนและมูลค่าเพิ่มรายขั้น · SROI','โมเดลห่วงโซ่คุณค่าและรูปแบบการตลาดของชุมชน']];
+$('phases').innerHTML=PHD.map(p=>`<div class="phase"><div><div class="tag" style="color:${PH[p[0]][1]==='#23305e'?'var(--indigo2)':PH[p[0]][1]}">${p[1]}</div><div class="m">${p[2]}</div></div>
+<div><h3>${esc(p[3])}</h3><ul class="clean">${p[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<dl class="dl"><dt>ผู้ให้ข้อมูล</dt><dd>${esc(p[5])}</dd><dt>เครื่องมือ</dt><dd>${esc(p[6])}</dd><dt>วิเคราะห์</dt><dd>${esc(p[7])}</dd><dt>ได้อะไร</dt><dd><b>${esc(p[8])}</b></dd></dl></div></div>`).join('');
+const Q=[['ตัวเมืองอุดรธานีและสนามบิน','ผู้ซื้อของฝากก่อนกลับ',120],['คำชะโนด อ.บ้านดุง','เชิงศรัทธา',80],['มรดกโลกบ้านเชียง อ.หนองหาน','เชิงวัฒนธรรม ไทยและต่างชาติ',80],['ทะเลบัวแดง อ.กุมภวาปี หรือแหล่งธรรมชาติตามฤดู','เชิงธรรมชาติ',60],['ออนไลน์ (เคยมาเที่ยวภายใน 12 เดือน)','ผู้ซื้อออนไลน์',60]];
+$('quota').innerHTML=Q.map(q=>`<div class="hbar"><span class="small">${esc(q[0])}<br><span class="mute">${esc(q[1])}</span></span><div class="t"><i style="width:${q[2]/1.2}%;background:var(--indigo2)"></i></div><span class="v">${q[2]} คน</span></div>`).join('');
+
+// ตารางเวลา
+const monthAmt=Array(12).fill(0);R.forEach(r=>monthAmt[r.m-1]+=r.amt);
+$('phLegend').innerHTML=Object.values(PH).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+let g=`<div class="h" style="text-align:left">กิจกรรม</div>`+M.map((m,i)=>`<div class="h">${i+1}<br><span style="font-weight:400">${m.split(' ')[0]}</span></div>`).join('')+`<div class="h">%</div>`;
+ACT.slice(1).forEach((a,i)=>{g+=`<div>${i+1}. ${esc(a[0])}</div>`;for(let m=1;m<=12;m++){const on=m>=a[2][0]&&m<=a[2][1];g+=on?`<div class="bar"><i style="background:${PH[a[1]][1]}"></i></div>`:`<div></div>`}g+=`<div class="w">${a[3]}</div>`});
+const tripM=R.filter(r=>r.form==='U1').map(r=>r.m);
+g+=`<div><b>ลงพื้นที่</b></div>`+M.map((_,i)=>`<div class="trip">${tripM.includes(i+1)?'●':''}</div>`).join('')+`<div></div>`;
+g+=`<div><b>งบ (พันบาท)</b></div>`+monthAmt.map(v=>`<div class="money">${(v/1000).toFixed(1)}</div>`).join('')+`<div class="w">100</div>`;
+$('gantt').innerHTML=g;
+$('trips').innerHTML=R.filter(r=>r.form==='U1').map((r,i)=>`<tr><td>${i+1}</td><td>${M[r.m-1]}</td><td>${PH[r.ph][0]}</td><td>${esc(r.task.replace(/^ลงพื้นที่ครั้งที่ \d+ /,''))}</td></tr>`).join('');
+
+// งบประมาณ
+const cats=['wage','mat','trav','event','cont','data'];
+const catAmt=Object.fromEntries(cats.map(c=>[c,R.filter(r=>r.cat===c).reduce((s,r)=>s+r.amt,0)]));
+const top=cats.slice().sort((a,b)=>catAmt[b]-catAmt[a])[0];
+$('budgetTitle').textContent=`${CAT[top]}เป็นก้อนใหญ่สุด ${fmt(catAmt[top])} บาท (${(catAmt[top]/TOTAL*100).toFixed(1)}%)`;$('budgetSub').textContent=`ค่าจ้าง ${fmt(catAmt.wage)} บาท (${(catAmt.wage/TOTAL*100).toFixed(1)}%) ไม่เกินเพดานร้อยละ 30 ของแหล่งทุน · ไม่มีค่าครุภัณฑ์ · ใช้จ่ายสูงสุดเดือน ก.พ. 70 ช่วงเริ่มผลิตต้นแบบ`;
+const hb=(lab,v,max,col)=>`<div class="hbar"><span>${esc(lab)}</span><div class="t"><i style="width:${v/max*100}%;background:${col}"></i></div><span class="v">${fmt(v)} · ${(v/TOTAL*100).toFixed(1)}%</span></div>`;
+const mx=Math.max(...Object.values(catAmt));
+$('byCat').innerHTML=cats.slice().sort((a,b)=>catAmt[b]-catAmt[a]).map(c=>hb(CAT[c],catAmt[c],mx,CC(c))).join('');
+const phAmt={};R.forEach(r=>phAmt[r.ph]=(phAmt[r.ph]||0)+r.amt);const mp=Math.max(...Object.values(phAmt));
+$('byPhase').innerHTML=Object.keys(PH).filter(k=>phAmt[k]).map(k=>hb(PH[k][0],phAmt[k],mp,PH[k][1])).join('');
+const mmax=Math.max(...monthAmt);
+$('cols').innerHTML=monthAmt.map((v,i)=>{const seg=cats.map(c=>{const s=R.filter(r=>r.m===i+1&&r.cat===c).reduce((a,r)=>a+r.amt,0);return s?`<span style="height:${s/mmax*100}%;background:${CC(c)}" title="${CAT[c]} ${fmt(s)}"></span>`:''}).join('');return `<button class="c" data-m="${i+1}" aria-label="${M[i]} ${fmt(v)} บาท" style="border:0;padding:0;background:none">${seg}<em style="bottom:${v/mmax*100}%">${(v/1000).toFixed(1)}k</em></button>`}).join('');
+$('mlab').innerHTML=M.map(m=>`<span>${m.split(' ')[0]}</span>`).join('');
+$('catLegend').innerHTML=cats.map(c=>`<span><i style="background:${CC(c)}"></i>${CAT[c]}</span>`).join('');
+$('cols').addEventListener('click',e=>{const b=e.target.closest('.c');if(!b)return;state.m=+b.dataset.m;location.hash='monthly';draw()});
+let ft=`<thead><tr><th>รายการ</th><th>รายละเอียด</th><th>หมวด</th><th class="r">บาท</th></tr></thead><tbody>`;
+let last='';const grpSum={};FORM.forEach(f=>grpSum[f[1]]=(grpSum[f[1]]||0)+f[5]);
+FORM.forEach(f=>{if(f[1]!==last){last=f[1];ft+=`<tr class="grp"><td colspan="3">${esc(f[1])}</td><td class="r">${fmt(grpSum[f[1]])}</td></tr>`}
+ ft+=`<tr><td>${esc(f[2])}</td><td>${esc(f[4])}</td><td><span class="badge" style="border-left:4px solid ${CC(f[3])}">${CAT[f[3]]}</span></td><td class="r">${fmt(f[5])}</td></tr>`});
+ft+=`<tr class="tot"><td colspan="3">รวมทั้งสิ้น (2. ค่าดำเนินงาน ${fmt(TOTAL-grpSum['1. ค่าจ้าง'])})</td><td class="r">${fmt(FORM.reduce((s,f)=>s+f[5],0))}</td></tr></tbody>`;
+$('formTable').innerHTML=ft;
+
+// รายเดือน
+let paid={};try{paid=JSON.parse(localStorage.getItem('ff70paid')||'{}')}catch(e){}
+const state={m:0,cat:'',ph:'',q:'',money:false};
+$('mChips').innerHTML=`<button class="chip" data-m="0">ทั้งปี</button>`+M.map((m,i)=>`<button class="chip" data-m="${i+1}">${i+1} · ${m}</button>`).join('');
+$('fCat').innerHTML=`<option value="">ทุกหมวดงบ</option>`+Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('fPh').innerHTML=`<option value="">ทุกระยะ</option>`+Object.entries(PH).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+function draw(){
+ document.querySelectorAll('#mChips .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===state.m));
+ document.querySelectorAll('#cols .c').forEach(b=>b.classList.toggle('sel',+b.dataset.m===state.m));
+ $('fCat').value=state.cat;$('fPh').value=state.ph;$('fMoney').checked=state.money;
+ const q=state.q.trim().toLowerCase();
+ const rows=R.filter(r=>(!state.m||r.m===state.m)&&(!state.cat||r.cat===state.cat)&&(!state.ph||r.ph===state.ph)&&(!state.money||r.amt>0)&&(!q||(r.task+r.item+r.ev+r.prep).toLowerCase().includes(q)));
+ const s=rows.reduce((a,r)=>a+r.amt,0),pd=rows.filter(r=>paid[r.i]).reduce((a,r)=>a+r.amt,0);
+ $('sum').innerHTML=`<div><b>${fmt(s)}</b>งบตามตัวกรอง (บาท)</div><div><b>${(s/TOTAL*100).toFixed(1)}%</b>ของงบทั้งโครงการ</div><div><b>${rows.length}</b>รายการ</div><div><b>${fmt(pd)}</b>ติ๊กว่าเบิกแล้ว (บาท)</div>`;
+ if(!rows.length){$('list').innerHTML='<div class="empty">ไม่มีรายการตรงกับตัวกรอง</div>';return}
+ const ms=[...new Set(rows.map(r=>r.m))];
+ $('list').innerHTML=ms.map(m=>{const rr=rows.filter(r=>r.m===m);return `<div class="month"><h3><span>เดือนที่ ${m} · ${M[m-1]}</span><span>${fmt(rr.reduce((a,r)=>a+r.amt,0))} บาท</span></h3>`+rr.map(r=>`<div class="item${paid[r.i]?' done':''}"><span class="dot" style="background:${CC(r.cat)}"></span>
+<div><div>${esc(r.task)}</div><div class="meta"><span class="badge">${PH[r.ph][0]}</span>กิจกรรมที่ ${r.a}${r.amt?` · ${esc(r.item)} · ${fmt(r.q)} ${esc(r.u)} × ${fmt(r.p)}`:''}</div>
+<details><summary>${r.amt?'หลักฐานที่ต้องขอ และสิ่งที่ต้องเตรียม':'สิ่งที่ต้องเตรียม'}</summary><div class="ev">${r.amt?`<div><b>หลักฐานเบิกจ่าย</b>\n${esc(r.ev)}</div>`:''}<div><b>ต้องเตรียม</b>\n${esc(r.prep.split(' · ').join('\n'))}</div></div></details>
+${r.amt?`<label class="paid"><input type="checkbox" data-i="${r.i}"${paid[r.i]?' checked':''}> เบิกแล้ว</label>`:''}</div>
+<div class="amt">${r.amt?fmt(r.amt):'<span class="mute">–</span>'}</div></div>`).join('')+'</div>'}).join('');
+}
+$('mChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){state.m=+b.dataset.m;draw()}});
+$('fCat').addEventListener('change',e=>{state.cat=e.target.value;draw()});
+$('fPh').addEventListener('change',e=>{state.ph=e.target.value;draw()});
+$('fQ').addEventListener('input',e=>{state.q=e.target.value;draw()});
+$('fMoney').addEventListener('change',e=>{state.money=e.target.checked;draw()});
+$('reset').addEventListener('click',()=>{Object.assign(state,{m:0,cat:'',ph:'',q:'',money:false});$('fQ').value='';draw()});
+$('list').addEventListener('change',e=>{const c=e.target.closest('input[data-i]');if(!c)return;if(c.checked)paid[c.dataset.i]=1;else delete paid[c.dataset.i];try{localStorage.setItem('ff70paid',JSON.stringify(paid))}catch(x){}draw()});
+
+// ผลผลิต
+const KPI=[['3','ต้นแบบผลิตภัณฑ์ ประเมิน ≥ 4.00'],['≥ 10','ช่างผลิตได้ตามมาตรฐาน QC'],['p < .05','กลุ่มทดลองเห็นคุณค่าชุมชนสูงกว่า'],['2','บทความยื่นวารสาร Scopus']];
+$('kpis').innerHTML=KPI.map(k=>`<div class="card"><div class="num" style="font-size:30px;font-weight:700;color:var(--earth)">${esc(k[0])}</div><div class="small">${esc(k[1])}</div></div>`).join('');
+const OUT=[['ต้นฉบับบทความวิจัย','2.4 ยื่นวารสารนานาชาติ','P1 ถอดอัตลักษณ์วิถีป่าอีสานสู่สัญญะในงานออกแบบ · P2 ผลของเรื่องเล่าการเฝ้าป่าต่อการเห็นคุณค่าชุมชนของนักท่องเที่ยว','2 เรื่อง'],
+['ต้นแบบผลิตภัณฑ์','4.1 Prototype','คอลเลกชันงานสานชิ้นเล็กจากวัสดุใบไม้ผสมผ้าทออีสาน ผ่านการทดสอบวัสดุและการประเมินของผู้เชี่ยวชาญ','3 ต้นแบบ'],
+['ระบบอัตลักษณ์แบรนด์','4.9 Model Design','คอนเซ็ปต์ โลโก้ แท็ก บรรจุภัณฑ์ และมาสคอตถ้าผลการถอดอัตลักษณ์รองรับ','1 แบบ'],
+['คลังอัตลักษณ์และหน้าเรื่องเล่า','7.3 ฐานข้อมูล','ภาพ เสียง ลาย เรื่องเล่า เผยแพร่ผ่านหน้าเรื่องเล่า QR','1 ฐานข้อมูล'],
+['คู่มือการผลิต','7.4 SOP','คู่มือการผลิตและมาตรฐานการควบคุมคุณภาพสำหรับกลุ่มช่าง','1 ฉบับ'],
+['รูปแบบการตลาดของชุมชน','7.1 ระบบ','โมเดลห่วงโซ่คุณค่าและ Business Model Canvas พร้อมข้อตกลงการแบ่งรายได้','1 ระบบ'],
+['กำลังคนในชุมชน','1.6 ชุมชนท้องถิ่น','ช่างผ่านการอบรม ≥ 10 คน และผู้เล่าเรื่องรุ่นใหม่ ≥ 2 คน','12 คน'],
+['เครือข่าย','8.5 เครือข่ายเพื่อการพัฒนาสังคม','ชุมชน มหาวิทยาลัย และผู้ประกอบการท่องเที่ยว','1 เครือข่าย']];
+$('outs').innerHTML=OUT.map(o=>`<tr><td><b>${esc(o[0])}</b></td><td>${esc(o[1])}</td><td>${esc(o[2])}</td><td class="r">${esc(o[3])}</td></tr>`).join('');
+const TEAM=[['ผศ.ดร.ขวัญใจ สุขก้อน','หัวหน้าโครงการ',60],['ผศ.จิติมา เสือทอง','ผู้ร่วมวิจัย',10],['ผศ.สุภัทรา ลูกรักษ์','ผู้ร่วมวิจัย',10],['อ.กฤษฏิ์ ตุลวรรธนะ','ผู้ร่วมวิจัย · นักวิจัยใหม่',10],['รศ.ดร.เบญจลักษณ์ เมืองมีศรี','ผู้ร่วมวิจัย',5],['ผศ.ปฏิญญาณ์ แสงอรุณ','ผู้ร่วมวิจัย',5]];
+$('team').innerHTML=TEAM.map(t=>`<div class="hbar"><span class="small"><b>${esc(t[0])}</b><br><span class="mute">${esc(t[1])}</span></span><div class="t"><i style="width:${t[2]}%;background:var(--indigo2)"></i></div><span class="v">${t[2]}%</span></div>`).join('')+'<p class="small mute">ทุกคนสังกัดคณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มรภ.สวนสุนันทา</p>';
+
+// แท็บ
+const TABS=['overview','method','timeline','budget','monthly','outputs'];
+function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:'overview';
+ TABS.forEach(x=>$(x).classList.toggle('on',x===t));
+ document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ }
+addEventListener('hashchange',()=>{route();window.scrollTo({top:document.querySelector('nav').offsetTop})});route();draw();
+}
+</script>
+</body>
+</html>
