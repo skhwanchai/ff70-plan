@@ -94,6 +94,23 @@ select,input[type=search]{font:inherit;font-size:16px;padding:9px 12px;border:1p
 .badge{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--tint);color:var(--mute);margin-right:4px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mute)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.form label.full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.filters input[type=password]{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px;flex:1}
+.form .hint{font-size:13px;color:var(--mute)}
+.btn.primary{background:var(--earth);border-color:var(--earth);color:#fff;font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;display:flex;gap:14px;align-items:center;cursor:pointer;min-height:84px}
+.drop img{width:72px;height:72px;object-fit:cover;border-radius:6px}
+.msg{padding:10px 14px;border-radius:8px;margin:10px 0;font-size:15px}.msg.ok{background:#e3f1e6;color:#1f5a2c}.msg.err{background:#f8e1dc;color:#7c2412}
+.erow{display:grid;grid-template-columns:86px minmax(0,1fr) 110px;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.erow .amt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.erow .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px}
+.erow .acts a,.erow .acts button{color:var(--indigo2);background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;text-decoration:underline}
+.erow .acts .warn{color:var(--earth)}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}.erow{grid-template-columns:minmax(0,1fr) 96px}.erow .d{grid-column:1/-1;font-size:13px;color:var(--mute)}}
 @media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.leaf{opacity:.35}.hero{grid-template-columns:minmax(0,1fr);padding-top:30px}.g2{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
 .phase{grid-template-columns:minmax(0,1fr);gap:6px}.dl{grid-template-columns:minmax(0,1fr)}.dl dt{margin-top:6px}.item{grid-template-columns:18px minmax(0,1fr) 86px;gap:8px}.item .ev{grid-template-columns:minmax(0,1fr)}
@@ -142,7 +159,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div>
 </header>
 <nav aria-label="ส่วนของแผน"><div class="wrap" id="tabs">
-<a href="#overview">ภาพรวม</a><a href="#method">ระเบียบวิธี</a><a href="#timeline">ตารางเวลา</a><a href="#budget">งบประมาณ</a><a href="#monthly">ทำอะไร เดือนไหน</a><a href="#outputs">ผลผลิตและตัวชี้วัด</a>
+<a href="#overview">ภาพรวม</a><a href="#method">ระเบียบวิธี</a><a href="#timeline">ตารางเวลา</a><a href="#budget">งบประมาณ</a><a href="#monthly">ทำอะไร เดือนไหน</a><a href="#outputs">ผลผลิตและตัวชี้วัด</a><a href="#expense">บันทึกรายจ่าย</a>
 </div></nav>
 <main class="wrap">
 
@@ -255,6 +272,41 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p class="small mute">TRL 6: ต้นแบบผ่านการทดสอบสมบัติวัสดุและทดลองจำหน่ายในสภาพแวดล้อมจริง · SRL 6: สาธิตแนวทางร่วมกับชุมชน ผู้ประกอบการ และนักท่องเที่ยวในสภาพจริง</p>
 <h3 style="margin-top:14px">ผลลัพธ์ที่ตามมา</h3>
 <ul class="clean small"><li>บทความตอบรับหรือตีพิมพ์ใน Scopus ภายใน 1–2 ปีหลังโครงการ</li><li>ถ่ายทอดกระบวนการผลิตและมาตรฐานคุณภาพให้กลุ่มช่างผลิตได้เอง</li><li>ผู้ประกอบการหรือองค์กรสั่งซื้อต่อเนื่องอย่างน้อย 1 ราย</li><li>ส่งผลงานประกวด เช่น DEmark · ใช้ประกอบการขอตำแหน่งรองศาสตราจารย์</li><li>เสนอขอทุนต่อยอดเพื่อขยายผลสู่ป่าชุมชนอื่น</li></ul></div>
+</div>
+</section>
+<section id="expense">
+<div class="kicker">บันทึกรายจ่ายจริง · เก็บลง Google Sheet และโฟลเดอร์ใบเสร็จ</div>
+<h2 id="expTitle">บันทึกรายจ่ายและแนบใบเสร็จ</h2>
+<div id="expGate" class="card" style="max-width:520px;margin-top:14px">
+<p id="expGateMsg">ใส่รหัสผ่านของโครงการเพื่อเปิดระบบบันทึกรายจ่าย</p>
+<form id="pinForm" class="filters" style="margin:0"><input type="password" id="pin" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autocomplete="current-password" required><button class="btn primary" type="submit">เปิดระบบ</button></form>
+</div>
+<div id="expApp" hidden>
+<div class="sum" id="expSum"></div>
+<div class="grid g2">
+<div class="card">
+<h3>เพิ่มรายจ่าย</h3>
+<form id="expForm" class="form" novalidate>
+<label>วันที่จ่าย<input type="date" id="eDate" required></label>
+<label>ผู้สำรองจ่าย<select id="ePayer" required></select></label>
+<label class="full">รายการงบ<select id="eCode" required></select><span class="hint" id="eLeft"></span></label>
+<label class="full">กิจกรรม (ใช้เป็นชื่อโฟลเดอร์ใบเสร็จ)<select id="eAct" required></select></label>
+<label class="full">รายละเอียด<input id="eDetail" placeholder="เช่น ค่าน้ำมันรถเช่า ลงพื้นที่ครั้งที่ 1" required maxlength="200"></label>
+<label>จำนวนเงิน (บาท)<input id="eAmt" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+<label>หมายเหตุ<input id="eNote" maxlength="200"></label>
+<label class="full">ใบเสร็จ (ถ่ายรูปหรือเลือกไฟล์ รูปหรือ PDF)
+<span class="drop" id="eDrop"><img id="ePrev" alt="" hidden><span id="eFileLab">แตะเพื่อถ่ายรูปหรือเลือกไฟล์ · ไม่มีใบเสร็จตอนนี้ แนบทีหลังได้</span></span>
+<input type="file" id="eFile" accept="image/*,application/pdf" hidden></label>
+<div class="full" style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit" id="eSave">บันทึกรายจ่าย</button><button class="btn" type="button" id="eClear">ล้างฟอร์ม</button></div>
+</form>
+<div id="eMsg"></div>
+</div>
+<div class="card"><h3>ใช้จริงเทียบงบ</h3><div id="expBars"></div></div>
+</div>
+<h3 style="margin-top:26px">รายการที่บันทึกแล้ว</h3>
+<div class="filters"><select id="fAct" aria-label="กรองตามกิจกรรม"></select><select id="fCode2" aria-label="กรองตามรายการงบ"></select><label class="paid"><input type="checkbox" id="fNoRec"> เฉพาะที่ยังไม่มีใบเสร็จ</label><button class="btn" type="button" id="eReload">โหลดใหม่</button></div>
+<div id="expList"></div>
+<input type="file" id="attFile" accept="image/*,application/pdf" hidden>
 </div>
 </section>
 </main>
@@ -500,12 +552,102 @@ const TEAM=[['ผศ.ดร.ขวัญใจ สุขก้อน','หัว
 $('team').innerHTML=TEAM.map(t=>`<div class="hbar"><span class="small"><b>${esc(t[0])}</b><br><span class="mute">${esc(t[1])}</span></span><div class="t"><i style="width:${t[2]}%;background:var(--indigo2)"></i></div><span class="v">${t[2]}%</span></div>`).join('')+'<p class="small mute">ทุกคนสังกัดคณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มรภ.สวนสุนันทา</p>';
 
 // แท็บ
-const TABS=['overview','method','timeline','budget','monthly','outputs'];
+const TABS=['overview','method','timeline','budget','monthly','outputs','expense'];
 function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:'overview';
  TABS.forEach(x=>$(x).classList.toggle('on',x===t));
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  }
 addEventListener('hashchange',()=>{route();window.scrollTo({top:document.querySelector('nav').offsetTop})});route();draw();
+}
+</script>
+<script>
+{
+// ใส่ URL ของเว็บแอป Apps Script (ลงท้ายด้วย /exec) หลัง Deploy
+const API_DEFAULT='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const qp=new URLSearchParams(location.search).get('api');if(qp)ls.set('ff70api',qp);
+const API=API_DEFAULT||ls.get('ff70api')||'';
+let pin=ls.get('ff70pin')||'',cfg=null,rows=[],busy=false;
+const gate=(t)=>{$('expGate').hidden=false;$('expApp').hidden=true;if(t)$('expGateMsg').textContent=t};
+if(!API){gate('ยังไม่ได้เชื่อมกับ Google Sheet · ต้องติดตั้งสคริปต์และใส่ URL ของเว็บแอปก่อน');$('pinForm').style.display='none'}
+async function load(){
+ if(!API||!pin)return gate();
+ $('expGateMsg').textContent='กำลังโหลดข้อมูล…';
+ try{const r=await fetch(API+'?pin='+encodeURIComponent(pin));const j=await r.json();
+  if(!j.ok){if(/รหัสผ่าน/.test(j.error)){ls.set('ff70pin',null);pin=''}return gate(j.error)}
+  cfg=j.config;rows=j.rows||[];$('expGate').hidden=true;$('expApp').hidden=false;fillSelects();render()}
+ catch(e){gate('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ ('+e.message+')')}}
+async function post(body){const r=await fetch(API,{method:'POST',body:JSON.stringify({...body,pin})});const j=await r.json();if(!j.ok)throw new Error(j.error);return j}
+$('pinForm').addEventListener('submit',e=>{e.preventDefault();pin=$('pin').value.trim();ls.set('ff70pin',pin);load()});
+const used=()=>{const u={};rows.forEach(r=>u[r.code]=(u[r.code]||0)+r.amount);return u};
+function fillSelects(){
+ const me=ls.get('ff70me');
+ $('ePayer').innerHTML=cfg.members.map(m=>`<option${m.name===me?' selected':''}>${esc(m.name)}</option>`).join('');
+ const lastAct=ls.get('ff70act');
+ $('eAct').innerHTML=cfg.activities.map(a=>`<option${a===lastAct?' selected':''}>${esc(a)}</option>`).join('');
+ const groups=[...new Set(cfg.budget.map(b=>b.group))];
+ $('eCode').innerHTML='<option value="">เลือกรายการงบ</option>'+groups.map(g=>`<optgroup label="${esc(g)}">`+cfg.budget.filter(b=>b.group===g).map(b=>`<option value="${esc(b.code)}">${esc(b.code)} · ${esc(b.name)}</option>`).join('')+'</optgroup>').join('');
+ $('fAct').innerHTML='<option value="">ทุกกิจกรรม</option>'+cfg.activities.map(a=>`<option>${esc(a)}</option>`).join('');
+ $('fCode2').innerHTML='<option value="">ทุกรายการงบ</option>'+cfg.budget.map(b=>`<option value="${esc(b.code)}">${esc(b.code)} · ${esc(b.name)}</option>`).join('');
+ if(!$('eDate').value)$('eDate').value=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+ showLeft();
+}
+function showLeft(){const c=$('eCode').value,b=cfg&&cfg.budget.find(x=>x.code===c);if(!b){$('eLeft').textContent='';return}
+ const u=used()[c]||0;$('eLeft').textContent=`งบ ${fmt(b.budget)} · ใช้ไป ${fmt(u)} · คงเหลือ ${fmt(b.budget-u)} บาท`}
+$('eCode').addEventListener('change',showLeft);
+function render(){
+ const u=used(),tot=cfg.budget.reduce((s,b)=>s+b.budget,0),sp=rows.reduce((s,r)=>s+r.amount,0),nr=rows.filter(r=>!r.receipt).length;
+ $('expSum').innerHTML=`<div><b>${fmt(sp)}</b>ใช้ไปแล้ว (บาท)</div><div><b>${fmt(tot-sp)}</b>คงเหลือ (บาท)</div><div><b>${tot?(sp/tot*100).toFixed(1):0}%</b>ของงบ ${fmt(tot)}</div><div><b>${nr}</b>รายการยังไม่มีใบเสร็จ</div>`;
+ $('expBars').innerHTML=cfg.budget.map(b=>{const x=u[b.code]||0,p=b.budget?Math.min(100,x/b.budget*100):0,over=x>b.budget;
+  return `<div class="hbar"><span class="small">${esc(b.code)} ${esc(b.name)}</span><div class="t"><i style="width:${p}%;background:${over?'var(--earth)':'var(--c-data)'}"></i></div><span class="v small${over?' up':''}">${fmt(x)} / ${fmt(b.budget)}</span></div>`}).join('');
+ const fa=$('fAct').value,fc=$('fCode2').value,fn=$('fNoRec').checked;
+ const list=rows.filter(r=>(!fa||r.activity===fa)&&(!fc||r.code===fc)&&(!fn||!r.receipt)).slice().reverse();
+ const me=$('ePayer').value,admin=cfg.members.some(m=>m.name===me&&m.role==='admin');
+ $('expList').innerHTML=list.length?list.map(r=>{const links=String(r.receipt||'').split('\n').filter(Boolean);
+  return `<div class="erow"><div class="d">${esc(r.date)}</div><div><div>${esc(r.detail)}</div><div class="meta small mute">${esc(r.code)} ${esc(r.item)} · ${esc(r.activity)} · ${esc(r.payer)}${r.note?' · '+esc(r.note):''}</div>
+  <div class="acts">${links.map((l,i)=>`<a href="${esc(l)}" target="_blank" rel="noopener">ใบเสร็จ${links.length>1?' '+(i+1):''}</a>`).join('')}${links.length?'':'<span class="warn">ยังไม่มีใบเสร็จ</span>'}<button type="button" data-att="${esc(r.id)}">แนบใบเสร็จ</button>${admin?`<button type="button" class="warn" data-del="${esc(r.id)}">ลบ</button>`:''}</div></div>
+  <div class="amt">${fmt(r.amount)}</div></div>`}).join(''):'<div class="empty">ยังไม่มีรายการ</div>';
+}
+['fAct','fCode2','fNoRec'].forEach(i=>$(i).addEventListener('change',render));
+$('ePayer').addEventListener('change',()=>{ls.set('ff70me',$('ePayer').value);render()});
+$('eReload').addEventListener('click',load);
+// ไฟล์ใบเสร็จ: ย่อรูปให้ด้านยาวไม่เกิน 1600px ก่อนส่ง
+async function toPayload(f){
+ if(f.type==='application/pdf'){if(f.size>8e6)throw new Error('PDF ใหญ่เกิน 8 MB');const b=await f.arrayBuffer();let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return{type:f.type,data:btoa(s)}}
+ const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('อ่านรูปไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'));i.src=URL.createObjectURL(f)});
+ const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+ return{type:'image/jpeg',data:c.toDataURL('image/jpeg',.82).split(',')[1]}}
+let file=null;
+$('eDrop').addEventListener('click',()=>$('eFile').click());
+$('eFile').addEventListener('change',()=>{file=$('eFile').files[0]||null;const p=$('ePrev');
+ if(file&&file.type.startsWith('image/')){p.src=URL.createObjectURL(file);p.hidden=false}else p.hidden=true;
+ $('eFileLab').textContent=file?file.name+' · แตะเพื่อเปลี่ยน':'แตะเพื่อถ่ายรูปหรือเลือกไฟล์'});
+function clearForm(){['eDetail','eAmt','eNote'].forEach(i=>$(i).value='');file=null;$('eFile').value='';$('ePrev').hidden=true;$('eFileLab').textContent='แตะเพื่อถ่ายรูปหรือเลือกไฟล์ · ไม่มีใบเสร็จตอนนี้ แนบทีหลังได้'}
+$('eClear').addEventListener('click',clearForm);
+const msg=(t,ok)=>{$('eMsg').innerHTML=t?`<div class="msg ${ok?'ok':'err'}">${esc(t)}</div>`:''};
+$('expForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+ const b={action:'add',date:$('eDate').value,payer:$('ePayer').value,code:$('eCode').value,activity:$('eAct').value,detail:$('eDetail').value.trim(),amount:Number($('eAmt').value),note:$('eNote').value.trim()};
+ if(!b.code)return msg('กรุณาเลือกรายการงบ');if(!b.detail)return msg('กรุณากรอกรายละเอียด');if(!(b.amount>0))return msg('กรุณากรอกจำนวนเงิน');
+ busy=true;$('eSave').disabled=true;$('eSave').textContent=file?'กำลังส่งรูปและบันทึก…':'กำลังบันทึก…';msg('');
+ try{if(file)b.file=await toPayload(file);const j=await post(b);rows.push(j.row);ls.set('ff70me',b.payer);ls.set('ff70act',b.activity);
+  msg(`บันทึกแล้ว ${b.detail} ${fmt(b.amount)} บาท${j.row.receipt?' พร้อมใบเสร็จ':''}`,true);clearForm();render();showLeft()}
+ catch(err){msg('บันทึกไม่สำเร็จ: '+err.message)}
+ finally{busy=false;$('eSave').disabled=false;$('eSave').textContent='บันทึกรายจ่าย'}});
+let attId=null;
+$('expList').addEventListener('click',async e=>{const a=e.target.closest('[data-att]'),d=e.target.closest('[data-del]');
+ if(a){attId=a.dataset.att;$('attFile').click()}
+ if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='กดอีกครั้งเพื่อยืนยันการลบ';return}
+  try{await post({action:'delete',id:d.dataset.del,by:$('ePayer').value});rows=rows.filter(r=>r.id!==d.dataset.del);render()}catch(err){alertBox(err.message)}}});
+$('attFile').addEventListener('change',async()=>{const f=$('attFile').files[0];$('attFile').value='';if(!f||!attId)return;
+ const btn=document.querySelector(`[data-att="${CSS.escape(attId)}"]`);if(btn){btn.textContent='กำลังแนบ…';btn.disabled=true}
+ try{const j=await post({action:'attach',id:attId,file:await toPayload(f)});rows=rows.map(r=>r.id===j.row.id?j.row:r);render()}catch(err){alertBox(err.message);render()}});
+function alertBox(t){$('eMsg').innerHTML=`<div class="msg err">${esc(t)}</div>`;$('eMsg').scrollIntoView({block:'center'})}
+addEventListener('hashchange',()=>{if(location.hash==='#expense'&&!cfg)load()});
+if(location.hash==='#expense')load();
 }
 </script>
 </body>
