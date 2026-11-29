@@ -290,6 +290,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <label>วันที่จ่าย<input type="date" id="eDate" required></label>
 <label id="payerLab">ผู้สำรองจ่าย<select id="ePayer" required></select></label>
 <label class="full">รายการงบ<select id="eCode" required></select><span class="hint" id="eLeft"></span></label>
+<div class="full" style="grid-column:1/-1;margin-top:-4px"><button class="btn" type="button" id="eOut">+ ค่าใช้จ่ายจิปาถะนอกงบ</button></div>
 <label class="full">กิจกรรม (ใช้เป็นชื่อโฟลเดอร์ใบเสร็จ)<select id="eAct" required></select></label>
 <label class="full">รายละเอียด<input id="eDetail" placeholder="เช่น ค่าน้ำมันรถเช่า ลงพื้นที่ครั้งที่ 1" required maxlength="200"></label>
 <label>จำนวนเงิน (บาท)<input id="eAmt" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
@@ -596,19 +597,22 @@ function fillSelects(){
  if(!$('eDate').value)$('eDate').value=new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
  showLeft();
 }
+const isOut=b=>!!b&&(b.group==='นอกงบ'||!(b.budget>0));
 function showLeft(){const c=$('eCode').value,b=cfg&&cfg.budget.find(x=>x.code===c);if(!b){$('eLeft').textContent='';return}
- const u=used()[c]||0;$('eLeft').textContent=`งบ ${fmt(b.budget)} · ใช้ไป ${fmt(u)} · คงเหลือ ${fmt(b.budget-u)} บาท`}
+ const u=used()[c]||0;$('eLeft').textContent=isOut(b)?`รายจ่ายนอกแผน ไม่ตัดจากงบโครงการ · นอกงบรวมแล้ว ${fmt(u)} บาท`:`งบ ${fmt(b.budget)} · ใช้ไป ${fmt(u)} · คงเหลือ ${fmt(b.budget-u)} บาท`}
+$('eOut').addEventListener('click',()=>{const b=cfg.budget.find(isOut);if(!b)return;$('eCode').value=b.code;const a=cfg.activities.find(x=>/นอกแผน/.test(x));if(a)$('eAct').value=a;showLeft();$('eDetail').focus()});
 $('eCode').addEventListener('change',showLeft);
 function render(){
- const u=used(),tot=cfg.budget.reduce((s,b)=>s+b.budget,0),sp=rows.reduce((s,r)=>s+r.amount,0),nr=rows.filter(r=>!r.receipt).length;
- $('expSum').innerHTML=`<div><b>${fmt(sp)}</b>ใช้ไปแล้ว (บาท)</div><div><b>${fmt(tot-sp)}</b>คงเหลือ (บาท)</div><div><b>${tot?(sp/tot*100).toFixed(1):0}%</b>ของงบ ${fmt(tot)}</div><div><b>${nr}</b>รายการยังไม่มีใบเสร็จ</div>`;
- $('expBars').innerHTML=cfg.budget.map(b=>{const x=u[b.code]||0,p=b.budget?Math.min(100,x/b.budget*100):0,over=x>b.budget;
-  return `<div class="hbar"><span class="small">${esc(b.code)} ${esc(b.name)}</span><div class="t"><i style="width:${p}%;background:${over?'var(--earth)':'var(--c-data)'}"></i></div><span class="v small${over?' up':''}">${fmt(x)} / ${fmt(b.budget)}</span></div>`}).join('');
+ const u=used(),plan=cfg.budget.filter(b=>!isOut(b)),outCodes=cfg.budget.filter(isOut).map(b=>b.code),tot=plan.reduce((s,b)=>s+b.budget,0),
+  sp=rows.filter(r=>!outCodes.includes(r.code)).reduce((s,r)=>s+r.amount,0),ox=rows.filter(r=>outCodes.includes(r.code)).reduce((s,r)=>s+r.amount,0),nr=rows.filter(r=>!r.receipt).length;
+ $('expSum').innerHTML=`<div><b>${fmt(sp)}</b>ใช้ในงบแล้ว (${tot?(sp/tot*100).toFixed(1):0}% ของ ${fmt(tot)})</div><div><b>${fmt(tot-sp)}</b>งบคงเหลือ (บาท)</div><div><b>${fmt(ox)}</b>จิปาถะนอกงบ (บาท)</div><div><b>${nr}</b>รายการยังไม่มีใบเสร็จ</div>`;
+ $('expBars').innerHTML=plan.map(b=>{const x=u[b.code]||0,p=b.budget?Math.min(100,x/b.budget*100):0,over=x>b.budget;
+  return `<div class="hbar"><span class="small">${esc(b.code)} ${esc(b.name)}</span><div class="t"><i style="width:${p}%;background:${over?'var(--earth)':'var(--c-data)'}"></i></div><span class="v small${over?' up':''}">${fmt(x)} / ${fmt(b.budget)}</span></div>`}).join('')+`<div class="hbar" style="border-top:1px solid var(--line);padding-top:8px"><span class="small"><b>นอกงบ</b> จิปาถะ</span><div class="small mute">ไม่ตัดจากงบ 220,000</div><span class="v small">${fmt(ox)}</span></div>`;
  const fa=$('fAct').value,fc=$('fCode2').value,fn=$('fNoRec').checked;
  const list=rows.filter(r=>(!fa||r.activity===fa)&&(!fc||r.code===fc)&&(!fn||!r.receipt)).slice().reverse();
  const me=$('ePayer').value,admin=cfg.members.some(m=>m.name===me&&m.role==='admin');
  $('expList').innerHTML=list.length?list.map(r=>{const links=String(r.receipt||'').split('\n').filter(Boolean);
-  return `<div class="erow"><div class="d">${esc(r.date)}</div><div><div>${esc(r.detail)}</div><div class="meta small mute">${esc(r.code)} ${esc(r.item)} · ${esc(r.activity)}${cfg.members.length>1?' · '+esc(r.payer):''}${r.note?' · '+esc(r.note):''}</div>
+  return `<div class="erow"><div class="d">${esc(r.date)}</div><div><div>${esc(r.detail)}</div><div class="meta small mute">${outCodes.includes(r.code)?'<span class="badge" style="color:var(--earth)">นอกงบ</span>':''}${esc(r.code)} ${esc(r.item)} · ${esc(r.activity)}${cfg.members.length>1?' · '+esc(r.payer):''}${r.note?' · '+esc(r.note):''}</div>
   <div class="acts">${links.map((l,i)=>`<a href="${esc(l)}" target="_blank" rel="noopener">ใบเสร็จ${links.length>1?' '+(i+1):''}</a>`).join('')}${links.length?'':'<span class="warn">ยังไม่มีใบเสร็จ</span>'}<button type="button" data-att="${esc(r.id)}">แนบใบเสร็จ</button>${admin?`<button type="button" class="warn" data-del="${esc(r.id)}">ลบ</button>`:''}</div></div>
   <div class="amt">${fmt(r.amount)}</div></div>`}).join(''):'<div class="empty">ยังไม่มีรายการ</div>';
 }
